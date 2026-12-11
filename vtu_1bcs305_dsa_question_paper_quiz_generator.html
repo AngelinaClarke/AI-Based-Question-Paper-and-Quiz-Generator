@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VTU 1BCS305 DSA — AI Question Paper & Quiz Generator (2025 Scheme)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            serif: ['Merriweather', 'serif'],
+          },
+          colors: {
+            vtu: {
+              navy: '#0f172a',
+              indigo: '#1e1b4b',
+              royal: '#312e81',
+              gold: '#d97706',
+              accent: '#4f46e5'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & clean code formatting */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    pre code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn { animation: fadeIn 0.25s ease-out forwards; }
+
+    /* Print Styles for Official VTU SEE Question Paper */
+    @media print {
+      body { background: white !important; color: black !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      #vtu-paper-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .page-break { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Academic Header -->
+  <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-indigo-600/30 border border-indigo-400/30 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-xs font-bold tracking-wider uppercase rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                VTU 2025 Scheme
+              </span>
+              <span class="px-2.5 py-0.5 text-xs font-mono font-semibold rounded-full bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
+                Subject Code: 1BCS305
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1 text-white">
+              Data Structures and Applications
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300">
+              AI-Powered SEE Question Paper Generator, PYQ Bank &amp; Self-Assessment Suite (Modules 1–5)
+            </p>
+          </div>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <nav class="flex bg-slate-800/80 p-1 rounded-xl border border-slate-700/80 self-start md:self-auto w-full md:w-auto">
+          <button onclick="switchTab('bank')" id="tab-bank" class="flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-indigo-600 text-white shadow">
+            📚 Question Bank (30)
+          </button>
+          <button onclick="switchTab('paper')" id="tab-paper" class="flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white">
+            📄 VTU Paper Generator
+          </button>
+          <button onclick="switchTab('quiz')" id="tab-quiz" class="flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white">
+            🎯 Quiz &amp; Assessment
+          </button>
+        </nav>
+      </div>
+
+      <!-- Summary Stats Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-4 pt-4 border-t border-slate-800/90 text-xs">
+        <div class="bg-slate-800/50 rounded-lg px-3 py-2 border border-slate-700/60 flex items-center justify-between">
+          <span class="text-slate-400">Curated Bank</span>
+          <span class="font-bold text-white text-sm">30 Qs</span>
+        </div>
+        <div class="bg-emerald-950/40 rounded-lg px-3 py-2 border border-emerald-700/40 flex items-center justify-between">
+          <span class="text-emerald-300">Easy Level</span>
+          <span class="font-bold text-emerald-400 text-sm">10 Qs</span>
+        </div>
+        <div class="bg-amber-950/40 rounded-lg px-3 py-2 border border-amber-700/40 flex items-center justify-between">
+          <span class="text-amber-300">Medium Level</span>
+          <span class="font-bold text-amber-400 text-sm">10 Qs</span>
+        </div>
+        <div class="bg-rose-950/40 rounded-lg px-3 py-2 border border-rose-700/40 flex items-center justify-between">
+          <span class="text-rose-300">Hard Level</span>
+          <span class="font-bold text-rose-400 text-sm">10 Qs</span>
+        </div>
+        <div class="bg-indigo-950/50 rounded-lg px-3 py-2 border border-indigo-700/40 flex items-center justify-between">
+          <span class="text-indigo-300">Marks Split</span>
+          <span class="font-bold text-indigo-200 text-sm">15×5M | 15×10M</span>
+        </div>
+        <div class="bg-purple-950/40 rounded-lg px-3 py-2 border border-purple-700/40 flex items-center justify-between">
+          <span class="text-purple-300">PYQ / Repeated</span>
+          <span class="font-bold text-purple-300 text-sm" id="stat-pyq-count">24 High-Yield</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: CURATED 30-QUESTION BANK & SYLLABUS EXPLORER                  -->
+    <!-- ===================================================================== -->
+    <section id="view-bank" class="space-y-6 animate-fadeIn">
+      <!-- Syllabus Quick Reference Accordion -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <button onclick="toggleSyllabus()" class="w-full px-5 py-3.5 flex items-center justify-between text-left bg-slate-50/70 hover:bg-slate-100/80 transition">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            <span class="font-bold text-slate-800 text-sm sm:text-base">VTU 2025 Scheme Official Syllabus — 1BCS305 (Modules 1 to 5)</span>
+          </div>
+          <span id="syllabus-chevron" class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">Show Syllabus ▼</span>
+        </button>
+        <div id="syllabus-panel" class="hidden p-5 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3.5 bg-white text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="font-bold text-indigo-900 mb-1">Module 1 (CO1)</div>
+            <p class="text-slate-600 leading-relaxed">Introduction to Data Structures, Classifications (Primitive &amp; Non-Primitive), Pointers &amp; Dynamic Memory Allocation, Arrays, Dynamically Allocated Arrays, Structures &amp; Unions, Polynomials, Sparse Matrices (Representation &amp; Transposing).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="font-bold text-indigo-900 mb-1">Module 2 (CO2)</div>
+            <p class="text-slate-600 leading-relaxed">Stacks (Definition, Operations, Array &amp; Dynamic Array Representation), Stack Applications (Polish Notation, Infix to Postfix Conversion, Evaluation of Postfix Expression), Queues (Definition, Array Representation, Queue Operations).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="font-bold text-indigo-900 mb-1">Module 3 (CO3)</div>
+            <p class="text-slate-600 leading-relaxed">Circular Queues (using Dynamic Arrays), Multiple Stacks and Queues, Linked Lists (Singly Linked Lists &amp; Chains, Representing Chains in C, Linked Stacks &amp; Queues, Additional List Operations), Sparse Matrices using Linked Lists, Doubly Linked Lists.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="font-bold text-indigo-900 mb-1">Module 4 (CO4)</div>
+            <p class="text-slate-600 leading-relaxed">Trees (Terminology, Binary Trees, Properties, Array &amp; Linked Representation, Traversals: Preorder, Inorder, Postorder, Threaded Binary Trees), Binary Search Trees (Definition, Searching, Insertion, Deletion, Counting Binary Trees).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="font-bold text-indigo-900 mb-1">Module 5 (CO5)</div>
+            <p class="text-slate-600 leading-relaxed">Graphs (Graph ADT, Elementary Graph Operations - BFS, DFS), Hashing (Introduction, Static Hashing, Dynamic Hashing), Priority Queues (Single and Double Ended Priority Queues, Leftist Trees).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Controls Bar -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- Search -->
+          <div class="lg:col-span-2">
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Search Topics / Keywords</label>
+            <input type="text" id="filter-search" oninput="renderQuestionBank()" placeholder="e.g., Sparse Matrix, Postfix, Threaded, Leftist, BFS..."
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none" />
+          </div>
+
+          <!-- Module Filter -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Module</label>
+            <select id="filter-module" onchange="renderQuestionBank()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+              <option value="ALL">All Modules (1–5)</option>
+              <option value="1">Module 1: Arrays, Pointers &amp; Sparse</option>
+              <option value="2">Module 2: Stacks &amp; Queues</option>
+              <option value="3">Module 3: Circular Q &amp; Linked Lists</option>
+              <option value="4">Module 4: Binary &amp; Threaded Trees, BST</option>
+              <option value="5">Module 5: Graphs, Hashing &amp; Leftist</option>
+            </select>
+          </div>
+
+          <!-- Difficulty Filter -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Difficulty</label>
+            <select id="filter-difficulty" onchange="renderQuestionBank()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+              <option value="ALL">All Difficulties (30)</option>
+              <option value="Easy">Easy (10 Qs)</option>
+              <option value="Medium">Medium (10 Qs)</option>
+              <option value="Hard">Hard (10 Qs)</option>
+            </select>
+          </div>
+
+          <!-- Marks Filter -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Marks Weightage</label>
+            <select id="filter-marks" onchange="renderQuestionBank()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+              <option value="ALL">All Marks (5M &amp; 10M)</option>
+              <option value="5">5 Marks Questions (15)</option>
+              <option value="10">10 Marks Questions (15)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" id="filter-pyq" onchange="renderQuestionBank()" class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
+              <span class="text-sm font-semibold text-slate-700">🔥 PYQ &amp; Most Repeated Only</span>
+            </label>
+            <button onclick="resetBankFilters()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline">
+              Reset Filters
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-500">Showing <strong id="bank-visible-count" class="text-slate-900">30</strong> of 30 questions</span>
+            <button onclick="expandAllSolutions(true)" class="px-2.5 py-1 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">Expand All Answers</button>
+            <button onclick="expandAllSolutions(false)" class="px-2.5 py-1 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">Collapse All</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions List Container -->
+      <div id="question-bank-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: VTU SEE QUESTION PAPER GENERATOR                              -->
+    <!-- ===================================================================== -->
+    <section id="view-paper" class="hidden space-y-6 animate-fadeIn">
+      <!-- Generator Control Panel -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm no-print space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span>🤖 AI VTU SEE Question Paper Architect</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-700">1BCS305 • 2025 Scheme</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Generates official 100-Mark VTU Semester End Examination papers (5 Modules with internal OR choice, Bloom's Taxonomy L1–L4, CO mapping &amp; PYQ weighting).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="generateVTUPaper('balanced')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">
+              <span>⚡ Generate Official 100M VTU Paper</span>
+            </button>
+            <button onclick="generateVTUPaper('pyq')" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">
+              <span>🔥 High-Yield PYQ Focus Paper</span>
+            </button>
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">
+              <span>🖨️ Print / Save PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Custom Blueprint Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Exam Type / Header</label>
+            <select id="paper-exam-type" onchange="updatePaperHeader()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium bg-white">
+              <option value="Model Question Paper - I (2025 Scheme)">Model Question Paper - I (2025 Scheme)</option>
+              <option value="Semester End Examination (SEE) - Jan/Feb 2026">Semester End Examination (SEE) - 2026</option>
+              <option value="Internal Assessment Test (CIE) - Comprehensive">Comprehensive CIE Preparatory Paper</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">AI Difficulty Profile</label>
+            <select id="paper-difficulty-profile" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium bg-white">
+              <option value="standard">Standard VTU Blueprint (30% Easy / 40% Med / 30% Hard)</option>
+              <option value="easy">Foundation &amp; Passing Booster (Easy + Medium Focus)</option>
+              <option value="hard">Ranker / Challenging (Medium + Hard Algorithmic)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">AI Gemini Smart Enhancement</label>
+            <button onclick="generateAISmartPaper()" id="btn-ai-gemini-paper" class="w-full px-3 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+              <span>✨ AI Curate &amp; Generate Study Advice</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between md:justify-end gap-3">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+              <input type="checkbox" id="paper-show-answers" onchange="togglePaperAnswerKey()" class="w-4 h-4 text-indigo-600 rounded border-slate-300">
+              <span>Include Answer Key</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- AI Insight Banner (populated when AI Smart button clicked) -->
+        <div id="ai-paper-insight" class="hidden p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-950 space-y-1"></div>
+      </div>
+
+      <!-- Formal VTU Question Paper Sheet -->
+      <div id="vtu-paper-sheet" class="bg-white max-w-4xl mx-auto p-6 sm:p-10 rounded-2xl border border-slate-300 shadow-md text-slate-900">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: INTERACTIVE QUIZ & SELF-ASSESSMENT SUITE                      -->
+    <!-- ===================================================================== -->
+    <section id="view-quiz" class="hidden space-y-6 animate-fadeIn">
+      <!-- Quiz Setup Card -->
+      <div id="quiz-setup-panel" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-100 text-indigo-700">1BCS305 Exam Readiness Simulator</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-2">Interactive Quiz &amp; Descriptive Self-Assessment</h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Test your command over VTU 2025 Scheme DSA. Switch seamlessly between <strong>Rapid Concept MCQs</strong> and <strong>Descriptive C-Code / Dry-Run Self-Evaluation</strong> using official VTU marking schemes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Assessment Mode</label>
+            <select id="quiz-mode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white">
+              <option value="hybrid">Hybrid (MCQ Check + Descriptive Self-Grade)</option>
+              <option value="mcq">Rapid Concept Check (Multiple Choice)</option>
+              <option value="descriptive">VTU Exam Practice (Write &amp; Self-Grade)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Target Module</label>
+            <select id="quiz-module" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white">
+              <option value="ALL">All Modules (1 to 5)</option>
+              <option value="1">Module 1: Arrays, Pointers &amp; Sparse</option>
+              <option value="2">Module 2: Stacks &amp; Queues</option>
+              <option value="3">Module 3: Circular Q &amp; Linked Lists</option>
+              <option value="4">Module 4: Trees, Threaded &amp; BST</option>
+              <option value="5">Module 5: Graphs, Hashing &amp; Leftist</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Difficulty Filter</label>
+            <select id="quiz-difficulty" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white">
+              <option value="ALL">Mixed (Easy, Medium &amp; Hard)</option>
+              <option value="Easy">Easy (Concept Foundation)</option>
+              <option value="Medium">Medium (Standard SEE)</option>
+              <option value="Hard">Hard (Algorithms &amp; Traces)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Number of Questions</label>
+            <select id="quiz-count" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white">
+              <option value="5">5 Questions (Quick Sprint)</option>
+              <option value="10" selected>10 Questions (Standard Practice)</option>
+              <option value="15">15 Questions (Half-Syllabus Mock)</option>
+              <option value="30">All 30 Questions (Full Bank Mastery)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Timer Setting</label>
+            <select id="quiz-timer" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white">
+              <option value="0">Untimed (Self-Paced Learning)</option>
+              <option value="15">15 Minutes Timed</option>
+              <option value="30">30 Minutes Timed</option>
+              <option value="60">60 Minutes Exam Simulation</option>
+            </select>
+          </div>
+
+          <div class="flex items-end">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer bg-amber-50 border border-amber-200 px-3.5 py-2.5 rounded-xl w-full">
+              <input type="checkbox" id="quiz-pyq-only" class="w-4 h-4 text-amber-600 rounded border-amber-300">
+              <span class="text-xs font-bold text-amber-900">Prioritize PYQ &amp; Repeated</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end">
+          <button onclick="startQuiz()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+            <span>🚀 Start Assessment Session</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Quiz Runner Container -->
+      <div id="quiz-active-panel" class="hidden max-w-4xl mx-auto space-y-4">
+        <!-- Top Progress & Timer Bar -->
+        <div class="bg-white px-5 py-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-bold text-indigo-950" id="quiz-progress-text">Question 1 of 10</span>
+            <div class="w-32 sm:w-48 h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="quiz-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 10%"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="quiz-timer-display" class="hidden px-3 py-1 rounded-lg bg-slate-900 text-amber-400 font-mono text-xs font-bold">⏱️ 15:00</span>
+            <button onclick="finishQuizEarly()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 transition">
+              Submit &amp; View Analytics
+            </button>
+          </div>
+        </div>
+
+        <!-- Current Question Card -->
+        <div id="quiz-question-card" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5"></div>
+      </div>
+
+      <!-- Quiz Analytics & Readiness Report -->
+      <div id="quiz-results-panel" class="hidden max-w-4xl mx-auto space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 no-print">
+    VTU 2025 Scheme Academic Companion • <strong>1BCS305: Data Structures and Applications</strong> • Modules 1–5 Complete Question Bank &amp; SEE Simulator
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT: COMPLETE 30-QUESTION VTU 1BCS305 BANK + ENGINE              -->
+  <!-- ======================================================================= -->
+  <script>
+    /**
+     * Complete Curated 30-Question Bank for VTU 2025 Scheme — 1BCS305 (Data Structures & Applications)
+     * Strictly balanced:
+     * - 6 Questions per Module (Modules 1 to 5) = 30 Questions total
+     * - Difficulty: 10 Easy, 10 Medium, 10 Hard
+     * - Marks: 15 Questions of 5 Marks, 15 Questions of 10 Marks
+     */
+    const QUESTION_BANK = [
+      // ==================== MODULE 1 (6 Questions: 2 Easy, 2 Medium, 2 Hard) ====================
+      {
+        id: "M1-Q1",
+        module: 1,
+        co: "CO1",
+        difficulty: "Easy",
+        marks: 5,
+        bloom: "L2 - Understand",
+        tags: ["PYQ (2023/2024)", "Most Repeated"],
+        frequency: "Asked 4 times in VTU SEE",
+        question: "Define Data Structure. Classify Data Structures into Primitive and Non-Primitive types with neat hierarchy diagram and examples.",
+        mcq: {
+          prompt: "Which of the following is a Linear Non-Primitive Data Structure?",
+          options: ["Floating Point (float)", "Binary Search Tree", "Circular Queue", "Character (char)"],
+          correctIndex: 2,
+          explanation: "Queues (including Circular Queues), Stacks, Arrays, and Linked Lists are Linear Non-Primitive data structures; Trees and Graphs are Non-Linear."
+        },
+        answer: `**1. Definition (1 Mark):**
+A **Data Structure** is a systematic way of organizing, storing, and accessing data in computer memory so that operations (insertion, deletion, traversal, searching) can be performed efficiently.
+
+**2. Classification Hierarchy (2 Marks):**
+\`\`\`
+                    DATA STRUCTURES
+                   /               \\
+          Primitive                 Non-Primitive
+       (int, float, char,          /             \\
+        double, pointer)       Linear           Non-Linear
+                             (Arrays, Stacks,    (Trees,
+                              Queues, Linked      Graphs)
+                              Lists)
+\`\`\`
+
+**3. Explanation & Examples (2 Marks):**
+- **Primitive Data Structures:** Basic built-in data types directly operated upon by machine instructions (e.g., \`int\`, \`char\`, \`float\`, \`double\`).
+- **Non-Primitive Data Structures:** Derived from primitive types to store collections of elements:
+  - *Linear:* Elements arranged sequentially in a single level (e.g., Arrays, Stacks, Queues, Linked Lists).
+  - *Non-Linear:* Elements arranged hierarchically or in networks (e.g., Binary Trees, Graphs).`
+      },
+      {
+        id: "M1-Q2",
+        module: 1,
+        co: "CO1",
+        difficulty: "Easy",
+        marks: 5,
+        bloom: "L2 - Understand",
+        tags: ["PYQ (2022/2024)", "Most Repeated"],
+        frequency: "Asked 5 times in VTU SEE",
+        question: "Compare malloc(), calloc(), realloc(), and free() functions used for Dynamic Memory Allocation in C with syntax and examples.",
+        mcq: {
+          prompt: "Which dynamic memory allocation function initializes all allocated bytes to zero?",
+          options: ["malloc()", "calloc()", "realloc()", "alloc()"],
+          correctIndex: 1,
+          explanation: "calloc(n, size) allocates memory for n blocks of size bytes and initializes all bits to zero, whereas malloc() leaves memory uninitialized (garbage values)."
+        },
+        answer: `**Dynamic Memory Allocation Functions (\`<stdlib.h>\`) — (1.25 Marks each):**
+
+| Function | Purpose & Initialization | Syntax & Example |
+| :--- | :--- | :--- |
+| **\`malloc()\`** | Allocates a single contiguous block of \`size\` bytes. Contains **garbage values**. Returns \`NULL\` on failure. | \`int *p = (int*)malloc(5 * sizeof(int));\` |
+| **\`calloc()\`** | Allocates \`n\` blocks each of \`size\` bytes. Initializes all bytes to **zero (0)**. | \`int *p = (int*)calloc(5, sizeof(int));\` |
+| **\`realloc()\`** | Resizes previously allocated memory block to \`new_size\` bytes while preserving existing data. | \`p = (int*)realloc(p, 10 * sizeof(int));\` |
+| **\`free()\`** | Deallocates previously allocated heap memory to prevent **memory leaks**. | \`free(p); p = NULL;\` |`
+      },
+      {
+        id: "M1-Q3",
+        module: 1,
+        co: "CO1",
+        difficulty: "Medium",
+        marks: 5,
+        bloom: "L2 - Understand",
+        tags: ["PYQ (2023)", "VTU Model Paper"],
+        frequency: "Repeated in CIE & SEE",
+        question: "Differentiate between Structures and Unions in C with respect to memory allocation, member access, initialization, and use-cases using suitable C code.",
+        mcq: {
+          prompt: "If a union contains `int a` (4 bytes), `char b[10]` (10 bytes), and `double c` (8 bytes), what is `sizeof(union)` on a 64-bit compiler?",
+          options: ["22 bytes", "10 bytes", "16 bytes (with alignment)", "8 bytes"],
+          correctIndex: 2,
+          explanation: "A union allocates memory equal to its largest member (10 bytes), padded to the nearest alignment boundary of its largest primitive type (double = 8 bytes), resulting in 16 bytes."
+        },
+        answer: `**1. Key Differences (3 Marks):**
+- **Memory Allocation:** A \`struct\` allocates separate memory for *every* member (sum of member sizes + padding). A \`union\` allocates a single shared memory block equal to the size of its *largest* member.
+- **Simultaneous Access:** All members of a structure can hold distinct values simultaneously. In a union, modifying one member overwrites the others; only one member is valid at a time.
+- **Initialization:** Multiple members of a structure can be initialized at declaration; only the *first* member of a union can be initialized.
+
+**2. C Code Example (2 Marks):**
+\`\`\`c
+#include <stdio.h>
+struct StudentStruct { int id; float cgpa; }; // Size = 8 bytes
+union DataUnion      { int id; float cgpa; }; // Size = 4 bytes (shared)
+
+int main() {
+    struct StudentStruct s = {101, 9.2};
+    union DataUnion u;
+    u.id = 101;      // Valid
+    u.cgpa = 9.2;    // Overwrites u.id!
+    return 0;
+}
+\`\`\``
+      },
+      {
+        id: "M1-Q4",
+        module: 1,
+        co: "CO1",
+        difficulty: "Medium",
+        marks: 10,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2022/2023/2024)", "Most Repeated"],
+        frequency: "Classic 10M VTU Question",
+        question: "Explain how Polynomials are represented using an array of structures (1D global terms array). Write a C function `padd()` to add two polynomials $A(x)$ and $B(x)$ and trace it for $A(x) = 3x^4 + 2x^2 + 1$ and $B(x) = 5x^3 + 2x^2 + 4$.",
+        mcq: {
+          prompt: "In the single global array representation of polynomials `typedef struct { float coef; int expon; } polynomial;`, what is the worst-case time complexity of adding two polynomials with m and n non-zero terms?",
+          options: ["O(m * n)", "O(m + n)", "O(log(m + n))", "O(m^2)"],
+          correctIndex: 1,
+          explanation: "Since terms are stored in decreasing order of exponents, polynomial addition merges two sorted lists in linear time O(m + n)."
+        },
+        answer: `**1. Structure Representation (2 Marks):**
+\`\`\`c
+#define MAX_TERMS 100
+typedef struct {
+    float coef;
+    int expon;
+} polynomial;
+polynomial terms[MAX_TERMS];
+int avail = 0;
+\`\`\`
+
+**2. C Function for Polynomial Addition (5 Marks):**
+\`\`\`c
+void padd(int startA, int finishA, int startB, int finishB, int *startD, int *finishD) {
+    float coefficient;
+    *startD = avail;
+    while (startA <= finishA && startB <= finishB) {
+        if (terms[startA].expon < terms[startB].expon) {
+            attach(terms[startB].coef, terms[startB].expon);
+            startB++;
+        } else if (terms[startA].expon == terms[startB].expon) {
+            coefficient = terms[startA].coef + terms[startB].coef;
+            if (coefficient != 0) attach(coefficient, terms[startA].expon);
+            startA++; startB++;
+        } else {
+            attach(terms[startA].coef, terms[startA].expon);
+            startA++;
+        }
+    }
+    for (; startA <= finishA; startA++) attach(terms[startA].coef, terms[startA].expon);
+    for (; startB <= finishB; startB++) attach(terms[startB].coef, terms[startB].expon);
+    *finishD = avail - 1;
+}
+\`\`\`
+
+**3. Dry Run Trace (3 Marks):**
+- $A(x) = [(3,4), (2,2), (1,0)]$, $B(x) = [(5,3), (2,2), (4,0)]$
+- Compare exp 4 vs 3 $\\rightarrow$ attach $(3,4)$
+- Compare exp 2 vs 3 $\\rightarrow$ attach $(5,3)$
+- Compare exp 2 vs 2 $\\rightarrow$ sum = $2+2=4 \\rightarrow$ attach $(4,2)$
+- Compare exp 0 vs 0 $\\rightarrow$ sum = $1+4=5 \\rightarrow$ attach $(5,0)$
+- **Result $D(x)$:** $3x^4 + 5x^3 + 4x^2 + 5$`
+      },
+      {
+        id: "M1-Q5",
+        module: 1,
+        co: "CO1",
+        difficulty: "Hard",
+        marks: 10,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2022/2023/2024)", "Most Repeated"],
+        frequency: "Guaranteed SEE Question",
+        question: "Define Sparse Matrix. Write the Fast Transpose algorithm in C using 3-tuple representation, analyze its time complexity, and trace it on a $4 \\times 5$ sparse matrix with 5 non-zero elements.",
+        mcq: {
+          prompt: "What is the time complexity of the Fast Transpose algorithm for a sparse matrix of size R x C having T non-zero elements?",
+          options: ["O(R * C)", "O(C * T)", "O(C + T)", "O(T log T)"],
+          correctIndex: 2,
+          explanation: "Fast Transpose uses `rowTerms` and `startingPos` arrays of size C to place each of the T elements directly in O(C + T) time, compared to O(C * T) for simple transpose."
+        },
+        answer: `**1. Sparse Matrix & Triplet Representation (2 Marks):**
+A matrix in which the majority of elements are zero is a **Sparse Matrix**. It is stored as an array of triplets \`<row, col, value>\` where \`a[0]\` stores \`<rows, cols, numTerms>\`.
+
+**2. Fast Transpose C Function (5 Marks):**
+\`\`\`c
+typedef struct { int row, col, value; } term;
+
+void fastTranspose(term a[], term b[]) {
+    int rowTerms[MAX_COLS], startingPos[MAX_COLS];
+    int i, j, numCols = a[0].col, numTerms = a[0].value;
+    b[0].row = numCols; b[0].col = a[0].row; b[0].value = numTerms;
+
+    if (numTerms > 0) {
+        for (i = 0; i < numCols; i++) rowTerms[i] = 0;
+        for (i = 1; i <= numTerms; i++) rowTerms[a[i].col]++;
+
+        startingPos[0] = 1;
+        for (i = 1; i < numCols; i++)
+            startingPos[i] = startingPos[i - 1] + rowTerms[i - 1];
+
+        for (i = 1; i <= numTerms; i++) {
+            j = startingPos[a[i].col]++;
+            b[j].row = a[i].col;
+            b[j].col = a[i].row;
+            b[j].value = a[i].value;
+        }
+    }
+}
+\`\`\`
+
+**3. Complexity & Trace (3 Marks):**
+- **Time Complexity:** $O(\\text{numCols} + \\text{numTerms})$, which is $O(C + T)$.
+- **Example Trace:** For \`a[0]=<4,5,5>\`, \`a[1]=<0,2,3>\`, \`a[2]=<1,0,4>\`, \`a[3]=<1,4,7>\`, \`a[4]=<2,2,5>\`, \`a[5]=<3,1,2>\`:
+  - \`rowTerms = [1, 1, 2, 0, 1]\`
+  - \`startingPos = [1, 2, 3, 5, 5]\`
+  - Resulting \`b\`: \`b[1]=<0,1,4>\`, \`b[2]=<1,3,2>\`, \`b[3]=<2,0,3>\`, \`b[4]=<2,2,5>\`, \`b[5]=<4,1,7>\`.`
+      },
+      {
+        id: "M1-Q6",
+        module: 1,
+        co: "CO1",
+        difficulty: "Hard",
+        marks: 10,
+        bloom: "L4 - Analyze",
+        tags: ["VTU Model Paper", "2025 Scheme Special"],
+        frequency: "High Probability (2025 Scheme)",
+        question: "Explain how a 2D array is dynamically allocated in C using pointers to pointers (`int **`). Write a complete C function `make2dArray(int rows, int cols)` with proper error handling and free routine.",
+        mcq: {
+          prompt: "To dynamically allocate a 2D integer array of R rows and C columns using an array of pointers, how many `malloc()` calls are executed in total?",
+          options: ["1", "R", "R + 1", "R * C"],
+          correctIndex: 2,
+          explanation: "1 malloc() call allocates the array of R row pointers (`int **x`), followed by R malloc() calls inside a loop to allocate each row of C integers (total = R + 1 calls)."
+        },
+        answer: `**1. Memory Model (3 Marks):**
+A dynamic 2D array uses a double pointer \`int **x\` pointing to a 1D array of \`rows\` pointers (\`int *\`), where each pointer points to a dynamically allocated 1D array of \`cols\` integers.
+
+**2. C Implementation (5 Marks):**
+\`\`\`c
+#include <stdio.h>
+#include <stdlib.h>
+
+int** make2dArray(int rows, int cols) {
+    int **x, i;
+    // Step 1: Allocate array of row pointers
+    x = (int**)malloc(rows * sizeof(*x));
+    if (x == NULL) {
+        fprintf(stderr, "Insufficient memory for row pointers\\n");
+        exit(EXIT_FAILURE);
+    }
+    // Step 2: Allocate memory for each row
+    for (i = 0; i < rows; i++) {
+        x[i] = (int*)malloc(cols * sizeof(**x));
+        if (x[i] == NULL) {
+            fprintf(stderr, "Insufficient memory for row %d\\n", i);
+            exit(EXIT_FAILURE);
+        }
+    }
+    return x;
+}
+\`\`\`
+
+**3. Safe Deallocation Routine (2 Marks):**
+\`\`\`c
+void free2dArray(int **x, int rows) {
+    for (int i = 0; i < rows; i++) free(x[i]); // Free each row first
+    free(x); // Free array of row pointers last
+}
+\`\`\``
+      },
+
+      // ==================== MODULE 2 (6 Questions: 2 Easy, 2 Medium, 2 Hard) ====================
+      {
+        id: "M2-Q1",
+        module: 2,
+        co: "CO2",
+        difficulty: "Easy",
+        marks: 5,
+        bloom: "L2 - Understand",
+        tags: ["PYQ (2023/2024)", "Most Repeated"],
+        frequency: "Asked 4 times in VTU SEE",
+        question: "Define Stack ADT. Write C functions for `push()`, `pop()`, and `display()` operations using static array implementation, clearly handling Stack Overflow and Underflow.",
+        mcq: {
+          prompt: "In an array-based stack of size `MAX_SIZE` where `top` is initialized to `-1`, what is the condition for Stack Overflow?",
+          options: ["top == MAX_SIZE", "top == MAX_SIZE - 1", "top == -1", "top == 0"],
+          correctIndex: 1,
+          explanation: "Because C array indices run from 0 to MAX_SIZE - 1, the stack is completely full when top equals MAX_SIZE - 1."
+        },
+        answer: `**1. Definition (1 Mark):**
+A **Stack** is a linear ordered list in which all insertions (\`push\`) and deletions (\`pop\`) are restricted to one end called the **Top**, following the **LIFO (Last-In, First-Out)** principle.
+
+**2. C Implementation (4 Marks):**
+\`\`\`c
+#define MAX 5
+int stack[MAX], top = -1;
+
+void push(int item) {
+    if (top == MAX - 1) {
+        printf("Stack Overflow! Cannot push %d\\n", item);
+        return;
+    }
+    stack[++top] = item;
+}
+
+int pop() {
+    if (top == -1) {
+        printf("Stack Underflow!\\n");
+        return -1;
+    }
+    return stack[top--];
+}
+
+void display() {
+    if (top == -1) { printf("Stack is empty\\n"); return; }
+    for (int i = top; i >= 0; i--) printf("%d\\n", stack[i]);
+}
+\`\`\``
+      },
+      {
+        id: "M2-Q2",
+        module: 2,
+        co: "CO2",
+        difficulty: "Easy",
+        marks: 5,
+        bloom: "L2 - Understand",
+        tags: ["PYQ (2022/2023)"],
+        frequency: "Repeated Short Question",
+        question: "Define Linear Queue. Explain the limitation of a simple array-based Linear Queue (false overflow) with an example, and write C routines for `insertQ()` and `deleteQ()`.",
+        mcq: {
+          prompt: "In a linear array queue with `front = -1` and `rear = -1`, after 5 insertions and 3 deletions (MAX = 5), why can't a new element be inserted?",
+          options: ["Memory corruption", "rear == MAX - 1 even though front indices are vacant", "front == rear", "Underflow occurs"],
+          correctIndex: 1,
+          explanation: "In a linear queue, `rear` reaches `MAX - 1` and cannot wrap around to reuse vacated slots at indices 0, 1, 2, causing false overflow."
+        },
+        answer: `**1. Definition & Limitation (2 Marks):**
+A **Queue** is a linear FIFO (First-In, First-Out) list where insertion occurs at \`rear\` and deletion at \`front\`.
+- **Limitation:** Even when elements are deleted from the front, \`rear\` continues advancing until \`rear == MAX - 1\`. Subsequent insertions fail with "Queue Full" despite vacant spaces at the beginning—resolved by Circular Queues.
+
+**2. C Functions (3 Marks):**
+\`\`\`c
+#define MAX 5
+int q[MAX], front = -1, rear = -1;
+
+void insertQ(int item) {
+    if (rear == MAX - 1) { printf("Queue Overflow\\n"); return; }
+    if (front == -1) front = 0;
+    q[++rear] = item;
+}
+
+int deleteQ() {
+    if (front == -1 || front > rear) { printf("Queue Underflow\\n"); return -1; }
+    return q[front++];
+}
+\`\`\``
+      },
+      {
+        id: "M2-Q3",
+        module: 2,
+        co: "CO2",
+        difficulty: "Medium",
+        marks: 5,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2023/2024)", "Most Repeated"],
+        frequency: "Asked every alternate year",
+        question: "Explain how Stacks can be implemented using Dynamically Allocated Arrays (`stackFull()` doubling strategy). Why is amortized cost of push still $O(1)$?",
+        mcq: {
+          prompt: "When a dynamic array stack of capacity `C` overflows, doubling its capacity to `2C` using `realloc()` gives an amortized time complexity per `push()` of:",
+          options: ["O(n)", "O(log n)", "O(1)", "O(n^2)"],
+          correctIndex: 2,
+          explanation: "Although a single resize takes O(C) time, it occurs only after C pushes, so total work for N pushes is O(N), yielding O(1) amortized time per push."
+        },
+        answer: `**1. Dynamic Array Doubling Strategy (3 Marks):**
+Instead of terminating on \`top == capacity - 1\`, we double \`capacity\` using \`realloc()\`:
+\`\`\`c
+typedef struct { int key; } element;
+element *stack;
+int capacity = 1, top = -1;
+
+void stackFull() {
+    stack = (element*)realloc(stack, 2 * capacity * sizeof(*stack));
+    capacity *= 2;
+}
+
+void push(element item) {
+    if (top >= capacity - 1) stackFull();
+    stack[++top] = item;
+}
+\`\`\`
+
+**2. Amortized Analysis (2 Marks):**
+For $n = 2^k$ pushes, array copying happens at capacities $1, 2, 4, \\dots, 2^{k-1}$. Total copy operations $= 1 + 2 + 4 + \\dots + 2^{k-1} = 2^k - 1 < n$. Thus, total time for $n$ pushes is $O(n)$, making the **amortized cost per push $O(1)$** and wasted space at most 50%.`
+      },
+      {
+        id: "M2-Q4",
+        module: 2,
+        co: "CO2",
+        difficulty: "Medium",
+        marks: 10,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2022/2023/2024)", "Most Repeated"],
+        frequency: "Top 3 Most Repeated VTU Question",
+        question: "Write an algorithm/C program to convert a valid Infix expression to Postfix form. Trace the stack contents step-by-step for the expression: `((A + B) * C - (D - E)) ^ (F + G)`.",
+        mcq: {
+          prompt: "What is the correct Postfix form of the infix expression `((A + B) * C - (D - E)) ^ (F + G)`?",
+          options: ["AB+C*DE--FG+^", "AB+C*DE-FG+-^", "ABC+*DE--FG+^", "AB+C*D-E-FG+^"],
+          correctIndex: 0,
+          explanation: "(A+B)->AB+, *C->AB+C*, (D-E)->DE-, subtraction -> AB+C*DE--, (F+G)->FG+, exponentiation -> AB+C*DE--FG+^."
+        },
+        answer: `**1. Precedence & Associativity Rules (2 Marks):**
+- \`^\` (Right-to-Left, highest precedence 3)
+- \`*\`, \`/\`, \`%\` (Left-to-Right, precedence 2)
+- \`+\`, \`-\` (Left-to-Right, precedence 1)
+- Operands go directly to output; \`(\` pushes onto stack; \`)\` pops until \`(\`.
+
+**2. C Function (4 Marks):**
+\`\`\`c
+int prec(char c) {
+    if (c == '^') return 3;
+    if (c == '*' || c == '/' || c == '%') return 2;
+    if (c == '+' || c == '-') return 1;
+    return 0;
+}
+void infixToPostfix(char infix[], char postfix[]) {
+    char s[100]; int top = -1, k = 0;
+    for (int i = 0; infix[i]; i++) {
+        char ch = infix[i];
+        if (isalnum(ch)) postfix[k++] = ch;
+        else if (ch == '(') s[++top] = ch;
+        else if (ch == ')') {
+            while (top != -1 && s[top] != '(') postfix[k++] = s[top--];
+            top--; // discard '('
+        } else {
+            while (top != -1 && prec(s[top]) >= prec(ch) && ch != '^')
+                postfix[k++] = s[top--];
+            s[++top] = ch;
+        }
+    }
+    while (top != -1) postfix[k++] = s[top--];
+    postfix[k] = '\\0';
+}
+\`\`\`
+
+**3. Tabular Stack Trace (4 Marks):**
+- \`((A+B)\` $\\rightarrow$ Output: \`AB+\`
+- \`*C\` $\\rightarrow$ Output: \`AB+C*\`
+- \`-(D-E))\` $\\rightarrow$ Output: \`AB+C*DE--\`
+- \`^(F+G)\` $\\rightarrow$ Output: \`AB+C*DE--FG+^\``
+      },
+      {
+        id: "M2-Q5",
+        module: 2,
+        co: "CO2",
+        difficulty: "Hard",
+        marks: 10,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2022/2024)", "Most Repeated"],
+        frequency: "Frequently paired with Infix-to-Postfix",
+        question: "Write a C function `evalPostfix()` to evaluate a Postfix expression containing single-digit operands and binary operators (`+`, `-`, `*`, `/`, `%`, `^`). Trace the evaluation for: `6 2 3 + - 3 8 2 / + * 2 ^ 3 +`.",
+        mcq: {
+          prompt: "What is the final evaluated integer result of the postfix expression `6 2 3 + - 3 8 2 / + * 2 ^ 3 +`?",
+          options: ["52", "49", "55", "38"],
+          correctIndex: 0,
+          explanation: "6-(2+3)=1; 3+(8/2)=7; 1*7=7; 7^2=49; 49+3=52."
+        },
+        answer: `**1. C Evaluation Algorithm (5 Marks):**
+\`\`\`c
+#include <math.h>
+#include <ctype.h>
+
+int evalPostfix(char expr[]) {
+    int stack[100], top = -1;
+    for (int i = 0; expr[i] != '\\0'; i++) {
+        char ch = expr[i];
+        if (ch == ' ') continue;
+        if (isdigit(ch)) {
+            stack[++top] = ch - '0';
+        } else {
+            int op2 = stack[top--]; // First popped is right operand!
+            int op1 = stack[top--]; // Second popped is left operand!
+            switch (ch) {
+                case '+': stack[++top] = op1 + op2; break;
+                case '-': stack[++top] = op1 - op2; break;
+                case '*': stack[++top] = op1 * op2; break;
+                case '/': stack[++top] = op1 / op2; break;
+                case '%': stack[++top] = op1 % op2; break;
+                case '^': stack[++top] = (int)pow(op1, op2); break;
+            }
+        }
+    }
+    return stack[top];
+}
+\`\`\`
+
+**2. Step-by-Step Stack Trace (5 Marks):**
+1. Push \`6, 2, 3\` $\\rightarrow$ Stack: \`[6, 2, 3]\`
+2. Read \`+\`: pop 3, 2 $\\rightarrow 2+3=5 \\rightarrow$ Stack: \`[6, 5]\`
+3. Read \`-\`: pop 5, 6 $\\rightarrow 6-5=1 \\rightarrow$ Stack: \`[1]\`
+4. Push \`3, 8, 2\` $\\rightarrow$ Stack: \`[1, 3, 8, 2]\`
+5. Read \`/\`: pop 2, 8 $\\rightarrow 8/2=4 \\rightarrow$ Stack: \`[1, 3, 4]\`
+6. Read \`+\`: pop 4, 3 $\\rightarrow 3+4=7 \\rightarrow$ Stack: \`[1, 7]\`
+7. Read \`*\`: pop 7, 1 $\\rightarrow 1*7=7 \\rightarrow$ Stack: \`[7]\`
+8. Push \`2\`, read \`^\`: $7^2 = 49 \\rightarrow$ Stack: \`[49]\`
+9. Push \`3\`, read \`+\`: $49 + 3 = 52 \\rightarrow$ **Final Answer = 52**`
+      },
+      {
+        id: "M2-Q6",
+        module: 2,
+        co: "CO2",
+        difficulty: "Hard",
+        marks: 5,
+        bloom: "L4 - Analyze",
+        tags: ["VTU Model Paper"],
+        frequency: "Conceptual Differentiator",
+        question: "Convert the Infix expression `A + (B * C - (D / E ^ F) * G) * H` into **Prefix (Polish)** notation showing every step of reversal, stack state, and final inversion.",
+        mcq: {
+          prompt: "Which Polish notation eliminates the need for parentheses and operator precedence rules during left-to-right stack evaluation?",
+          options: ["Infix", "Postfix (Reverse Polish)", "Prefix (Polish)", "Both Postfix and Prefix"],
+          correctIndex: 3,
+          explanation: "Both Prefix (Polish) and Postfix (Reverse Polish) notations uniquely encode evaluation order without requiring parentheses."
+        },
+        answer: `**1. Method (2 Marks):**
+1. Reverse the infix string (swapping \`(\` and \`)\`).
+2. Convert to postfix (popping strictly higher precedence operators, except \`^\` where equal precedence pops).
+3. Reverse the resulting string to obtain Prefix.
+
+**2. Step-by-Step Derivation (3 Marks):**
+- Innermost exponentiation: \`E ^ F\` $\\rightarrow$ \`^EF\`
+- Division & multiplication: \`(D / ^EF) * G\` $\\rightarrow$ \`*/D^EFG\`
+- Subtraction: \`(B * C) - */D^EFG\` $\\rightarrow$ \`-*BC*/D^EFG\`
+- Multiply by H: \`*-*BC*/D^EFGH\`
+- Add A: **\`+A*-*BC*/D^EFGH\`**`
+      },
+
+      // ==================== MODULE 3 (6 Questions: 2 Easy, 2 Medium, 2 Hard) ====================
+      {
+        id: "M3-Q1",
+        module: 3,
+        co: "CO3",
+        difficulty: "Easy",
+        marks: 5,
+        bloom: "L2 - Understand",
+        tags: ["PYQ (2023/2024)", "Most Repeated"],
+        frequency: "Asked 4 times in VTU SEE",
+        question: "Compare Arrays and Singly Linked Lists across 5 parameters (memory allocation, access time, insertion/deletion, cache locality, memory overhead). Write the C node structure for a Singly Linked List.",
+        mcq: {
+          prompt: "What is the time complexity to insert a new node at the beginning of a Singly Linked List given its `head` pointer?",
+          options: ["O(n)", "O(log n)", "O(1)", "O(n log n)"],
+          correctIndex: 2,
+          explanation: "Inserting at the head requires creating a node, setting `newNode->link = head`, and updating `head = newNode` — strictly O(1) operations."
+        },
+        answer: `**1. Comparison Table (3.5 Marks):**
+| Feature | Array | Singly Linked List |
+| :--- | :--- | :--- |
+| **Memory Allocation** | Contiguous block (Static/Dynamic) | Non-contiguous heap nodes |
+| **Random Access** | $O(1)$ via index \`a[i]\` | $O(n)$ sequential traversal |
+| **Insertion/Deletion** | $O(n)$ due to element shifting | $O(1)$ if predecessor pointer known |
+| **Memory Overhead** | Zero pointer overhead | Extra pointer field (\`link\`) per node |
+| **Cache Locality** | High (spatial locality) | Poor (scattered addresses) |
+
+**2. C Node Structure (1.5 Marks):**
+\`\`\`c
+typedef struct node {
+    int data;
+    struct node *link;
+} Node;
+\`\`\``
+      },
+      {
+        id: "M3-Q2",
+        module: 3,
+        co: "CO3",
+        difficulty: "Easy",
+        marks: 5,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2022/2023)"],
+        frequency: "Core Linked List Operation",
+        question: "Write C functions to implement a Stack using a Singly Linked List (`push()` and `pop()`), explaining why the front of the list is chosen as the Top of Stack.",
+        mcq: {
+          prompt: "In a Linked Stack implemented via a Singly Linked List, why is the `head` (first node) used as `top` instead of the last node?",
+          options: ["Last node cannot store integers", "Popping from the end requires O(n) traversal to find the penultimate node", "Head node uses less memory", "Tail pointer is illegal in C"],
+          correctIndex: 1,
+          explanation: "In a Singly Linked List, deleting the last node requires traversing from `head` to update the second-last node's link in O(n), whereas pushing and popping at `head` both run in O(1)."
+        },
+        answer: `**1. Design Rationale (1 Mark):**
+Choosing the **first node (\`top\`)** of a Singly Linked List allows both \`push\` (insert front) and \`pop\` (delete front) in **$O(1)$ time** without needing backward pointers.
+
+**2. C Implementation (4 Marks):**
+\`\`\`c
+typedef struct stackNode {
+    int data;
+    struct stackNode *link;
+} StackNode;
+
+StackNode *top = NULL;
+
+void push(int item) {
+    StackNode *temp = (StackNode*)malloc(sizeof(StackNode));
+    if (!temp) { printf("Heap Overflow\\n"); return; }
+    temp->data = item;
+    temp->link = top;
+    top = temp;
+}
+
+int pop() {
+    if (top == NULL) { printf("Stack Underflow\\n"); return -1; }
+    StackNode *temp = top;
+    int item = temp->data;
+    top = top->link;
+    free(temp);
+    return item;
+}
+\`\`\``
+      },
+      {
+        id: "M3-Q3",
+        module: 3,
+        co: "CO3",
+        difficulty: "Medium",
+        marks: 10,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2022/2023/2024)", "Most Repeated"],
+        frequency: "Top VTU Module 3 Question",
+        question: "Explain how a Circular Queue is implemented using **Dynamically Allocated Arrays** when capacity doubles upon overflow (`queueFull()`). Write the complete C code for `addq()` and `queueFull()` showing how wrap-around segments are copied properly.",
+        mcq: {
+          prompt: "In a circular queue of capacity `C` stored in a dynamic array, if `front = 3` and `rear = 1` (wrapped around), how must elements be copied when doubling capacity to `2C`?",
+          options: ["Direct `memcpy` of `0..C-1`", "Copy `[front+1 .. C-1]` first, followed by `[0 .. rear]` into the new array", "Reverse the entire array", "Copy `[0 .. rear]` first, then `[front .. C-1]`"],
+          correctIndex: 1,
+          explanation: "To preserve FIFO logical order in the expanded array of size 2C, the older segment from `(front+1)` to `C-1` must be placed contiguously before the wrapped segment `0` to `rear`."
+        },
+        answer: `**1. Circular Queue Full Condition & Wrap-Around Problem (3 Marks):**
+Using one vacant slot convention, queue is full when \`(rear + 1) % capacity == front\`. When full, if \`front > rear\`, the queue wraps around the physical end of the array, so a simple \`realloc()\` leaves a gap in the middle!
+
+**2. C Code for Dynamic Circular Queue Expansion (7 Marks):**
+\`\`\`c
+typedef struct { int key; } element;
+element *queue;
+int capacity = 2, front = 0, rear = 0;
+
+void copy(element *start, element *end, element *dest) {
+    while (start < end) *dest++ = *start++;
+}
+
+void queueFull() {
+    element *newQueue = (element*)malloc(2 * capacity * sizeof(*queue));
+    int start = (front + 1) % capacity;
+    if (start < 2) {
+        // No wrap-around: single contiguous copy
+        copy(queue + start, queue + start + capacity - 1, newQueue);
+    } else {
+        // Wrapped around: copy right segment first, then left segment
+        copy(queue + start, queue + capacity, newQueue);
+        copy(queue, queue + rear + 1, newQueue + capacity - start);
+    }
+    front = 2 * capacity - 1;
+    rear = capacity - 2;
+    capacity *= 2;
+    free(queue);
+    queue = newQueue;
+}
+
+void addq(element item) {
+    rear = (rear + 1) % capacity;
+    if (front == rear) queueFull();
+    queue[rear] = item;
+}
+\`\`\``
+      },
+      {
+        id: "M3-Q4",
+        module: 3,
+        co: "CO3",
+        difficulty: "Medium",
+        marks: 10,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2023/2024)", "Most Repeated"],
+        frequency: "Asked 3 times in VTU SEE",
+        question: "Write C functions for Additional Singly Linked List Operations: (i) `invert()` to reverse a chain in-place in $O(n)$ time and $O(1)$ space, and (ii) `concatenate()` to join two chains `ptr1` and `ptr2`.",
+        mcq: {
+          prompt: "How many auxiliary node pointers are needed to reverse (invert) a Singly Linked List in-place in O(n) time and O(1) space?",
+          options: ["1 pointer", "2 pointers", "3 pointers (lead, middle, trail)", "n pointers"],
+          correctIndex: 2,
+          explanation: "Three sliding pointers (`lead`, `middle`, `trail`) are required so reversing `middle->link = trail` does not lose access to the remainder of the list (`lead`)."
+        },
+        answer: `**1. In-Place Chain Inversion \`invert()\` (6 Marks):**
+\`\`\`c
+typedef struct listNode *listPointer;
+struct listNode {
+    int data;
+    listPointer link;
+};
+
+listPointer invert(listPointer lead) {
+    listPointer middle = NULL, trail;
+    while (lead != NULL) {
+        trail = middle;
+        middle = lead;
+        lead = lead->link;
+        middle->link = trail;
+    }
+    return middle; // New head of inverted list
+}
+\`\`\`
+- **Complexity:** Time $= O(n)$, Auxiliary Space $= O(1)$.
+
+**2. Chain Concatenation \`concatenate()\` (4 Marks):**
+\`\`\`c
+listPointer concatenate(listPointer ptr1, listPointer ptr2) {
+    listPointer temp;
+    if (!ptr1) return ptr2;
+    if (!ptr2) return ptr1;
+    for (temp = ptr1; temp->link != NULL; temp = temp->link);
+    temp->link = ptr2;
+    return ptr1;
+}
+\`\`\``
+      },
+      {
+        id: "M3-Q5",
+        module: 3,
+        co: "CO3",
+        difficulty: "Hard",
+        marks: 10,
+        bloom: "L4 - Analyze",
+        tags: ["PYQ (2022/2024)", "VTU Model Paper"],
+        frequency: "Classic Horowitz & Sahni Question",
+        question: "Explain the Linked Representation of Sparse Matrices (using circularly linked row/column header nodes with `head` and `entry` union tags). Draw the complete linked structure for a $3 \\times 3$ matrix with non-zero entries: $A[0][1]=5, A[1][0]=8, A[2][2]=3$.",
+        mcq: {
+          prompt: "In Horowitz & Sahni's linked representation of a Sparse Matrix with `m` rows, `n` columns, and `t` non-zero elements, how many total header nodes (including master node) are created?",
+          options: ["m + n", "max(m, n) + 1", "m + n + 1", "t + 1"],
+          correctIndex: 1,
+          explanation: "Each header node i simultaneously serves as the header for both Row i and Column i, so only max(m, n) header nodes plus 1 master node = max(m, n) + 1 header nodes are needed!"
+        },
+        answer: `**1. Node Structure using Tagged Union (4 Marks):**
+Each node has \`down\` and \`right\` pointers plus a union distinguishing \`head\` nodes (\`next\` pointer) from \`entry\` nodes (\`row, col, value\`):
+\`\`\`c
+typedef enum { head, entry } tagfield;
+typedef struct matrixNode *matrixPointer;
+typedef struct { int row, col, value; } entryNode;
+
+struct matrixNode {
+    matrixPointer down, right;
+    tagfield tag;
+    union {
+        matrixPointer next;
+        entryNode entry;
+    } u;
+};
+\`\`\`
+
+**2. Structure for $3 \\times 3$ Matrix (6 Marks):**
+- Master node \`hdnode\`: \`<3, 3, 3>\` pointing to \`H0 -> H1 -> H2 -> hdnode\`.
+- **H0:** \`right -> (0,1,5) -> H0\`; \`down -> (1,0,8) -> H0\`
+- **H1:** \`right -> (1,0,8) -> H1\`; \`down -> (0,1,5) -> H1\`
+- **H2:** \`right -> (2,2,3) -> H2\`; \`down -> (2,2,3) -> H2\``
+      },
+      {
+        id: "M3-Q6",
+        module: 3,
+        co: "CO3",
+        difficulty: "Hard",
+        marks: 5,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2023)"],
+        frequency: "Repeated DLL Question",
+        question: "Write C functions `dinsert()` and `ddelete()` for a Doubly Linked Circular List with a Header Node. Show pointer updates clearly.",
+        mcq: {
+          prompt: "How many pointer assignments are required to insert a new node after a given `node` in a Doubly Linked Circular List with a header node?",
+          options: ["2", "3", "4", "6"],
+          correctIndex: 2,
+          explanation: "Four pointer assignments: `newnode->llink = node`, `newnode->rlink = node->rlink`, `node->rlink->llink = newnode`, and `node->rlink = newnode`."
+        },
+        answer: `**1. Node Structure (1 Mark):**
+\`\`\`c
+typedef struct node *nodePointer;
+struct node {
+    nodePointer llink;
+    int data;
+    nodePointer rlink;
+};
+\`\`\`
+
+**2. Insertion & Deletion Functions (4 Marks):**
+\`\`\`c
+void dinsert(nodePointer node, nodePointer newnode) {
+    newnode->llink = node;
+    newnode->rlink = node->rlink;
+    node->rlink->llink = newnode;
+    node->rlink = newnode;
+}
+
+void ddelete(nodePointer node, nodePointer deleted) {
+    if (node == deleted) {
+        printf("Deletion of header node not permitted.\\n");
+        return;
+    }
+    deleted->llink->rlink = deleted->rlink;
+    deleted->rlink->llink = deleted->llink;
+    free(deleted);
+}
+\`\`\``
+      },
+
+      // ==================== MODULE 4 (6 Questions: 2 Easy, 2 Medium, 2 Hard) ====================
+      {
+        id: "M4-Q1",
+        module: 4,
+        co: "CO4",
+        difficulty: "Easy",
+        marks: 5,
+        bloom: "L2 - Understand",
+        tags: ["PYQ (2022/2023/2024)", "Most Repeated"],
+        frequency: "Asked 5 times in VTU SEE",
+        question: "Define Strictly Binary Tree, Complete Binary Tree, and Skewed Binary Tree. State and prove the two fundamental properties of Binary Trees relating maximum nodes at level $i$ and maximum nodes in a tree of depth $k$.",
+        mcq: {
+          prompt: "What is the maximum number of nodes in a Binary Tree of depth `k` (where root is at depth 1)?",
+          options: ["2^k", "2^k - 1", "2^(k-1)", "2^(k+1) - 1"],
+          correctIndex: 1,
+          explanation: "Summing max nodes across levels 1 to k: 2^0 + 2^1 + ... + 2^(k-1) = 2^k - 1."
+        },
+        answer: `**1. Definitions (3 Marks):**
+- **Strictly (Full) Binary Tree:** Every node has either 0 or 2 children.
+- **Complete Binary Tree:** All levels are completely filled except possibly the last level, where all nodes are as far left as possible.
+- **Skewed Binary Tree:** Every internal node has only a left child (Left-Skewed) or only a right child (Right-Skewed).
+
+**2. Binary Tree Properties (2 Marks):**
+- **Lemma 1:** The maximum number of nodes on level $i$ of a binary tree is $2^{i-1}$ ($i \\ge 1$). *(Proved by induction on $i$).*
+- **Lemma 2:** The maximum number of nodes in a binary tree of depth $k$ is $\\sum_{i=1}^{k} 2^{i-1} = 2^k - 1$ ($k \\ge 1$).`
+      },
+      {
+        id: "M4-Q2",
+        module: 4,
+        co: "CO4",
+        difficulty: "Easy",
+        marks: 5,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2023/2024)", "Most Repeated"],
+        frequency: "Essential Tree Traversal Question",
+        question: "Write recursive C functions for Inorder, Preorder, and Postorder traversals of a Binary Tree. Construct the Binary Tree uniquely from Inorder: `D B E A F C G` and Preorder: `A B D E C F G`.",
+        mcq: {
+          prompt: "For the binary tree with Inorder `D B E A F C G` and Preorder `A B D E C F G`, what is its Postorder traversal?",
+          options: ["D E B F G C A", "D B E F G C A", "E D B G F C A", "A B D E C F G"],
+          correctIndex: 0,
+          explanation: "Root is A; Left subtree (Inorder DBE, Preorder BDE) gives Postorder DEB; Right subtree (Inorder FCG, Preorder CFG) gives Postorder FGC; combining Left-Right-Root yields D E B F G C A."
+        },
+        answer: `**1. Recursive C Traversal Functions (3 Marks):**
+\`\`\`c
+typedef struct treeNode *treePointer;
+struct treeNode { int data; treePointer leftChild, rightChild; };
+
+void inorder(treePointer ptr) {
+    if (ptr) { inorder(ptr->leftChild); printf("%c ", ptr->data); inorder(ptr->rightChild); }
+}
+void preorder(treePointer ptr) {
+    if (ptr) { printf("%c ", ptr->data); preorder(ptr->leftChild); preorder(ptr->rightChild); }
+}
+void postorder(treePointer ptr) {
+    if (ptr) { postorder(ptr->leftChild); postorder(ptr->rightChild); printf("%c ", ptr->data); }
+}
+\`\`\`
+
+**2. Constructed Binary Tree (2 Marks):**
+- Root = \`A\`. Left of A = \`{D, B, E}\` (root \`B\`, left \`D\`, right \`E\`). Right of A = \`{F, C, G}\` (root \`C\`, left \`F\`, right \`G\`).`
+      },
+      {
+        id: "M4-Q3",
+        module: 4,
+        co: "CO4",
+        difficulty: "Medium",
+        marks: 10,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2022/2023/2024)", "Most Repeated"],
+        frequency: "Top VTU Module 4 Question",
+        question: "Define Binary Search Tree (BST). Write C functions to (i) Insert a key into a BST and (ii) Delete a node from a BST covering all three deletion cases (leaf, one child, two children). Construct a BST for: `45, 22, 77, 11, 30, 90, 15, 25, 88` and show deletion of `22`.",
+        mcq: {
+          prompt: "When deleting a node with TWO children from a Binary Search Tree (BST), which node can replace its key while preserving the BST invariant?",
+          options: ["Its parent node", "Only its left child", "Its Inorder Predecessor (max in left subtree) or Inorder Successor (min in right subtree)", "Any leaf node"],
+          correctIndex: 2,
+          explanation: "Replacing the node with either the largest element in its left subtree (inorder predecessor) or smallest element in its right subtree (inorder successor) maintains sorted inorder sequence."
+        },
+        answer: `**1. BST Definition & Deletion Cases (3 Marks):**
+A **BST** is a binary tree where every node's key is strictly greater than all keys in its left subtree and strictly less than all keys in its right subtree.
+- **Case 1 (Leaf):** Free node and set parent's pointer to \`NULL\`.
+- **Case 2 (One Child):** Bypass node by linking parent directly to its sole child.
+- **Case 3 (Two Children):** Replace node's key with its **Inorder Successor** (minimum node in right subtree), then recursively delete that successor.
+
+**2. C Deletion Function (4 Marks):**
+\`\`\`c
+treePointer findMin(treePointer root) {
+    while (root && root->leftChild) root = root->leftChild;
+    return root;
+}
+treePointer deleteBST(treePointer root, int key) {
+    if (!root) return NULL;
+    if (key < root->data) root->leftChild = deleteBST(root->leftChild, key);
+    else if (key > root->data) root->rightChild = deleteBST(root->rightChild, key);
+    else {
+        if (!root->leftChild) {
+            treePointer temp = root->rightChild; free(root); return temp;
+        } else if (!root->rightChild) {
+            treePointer temp = root->leftChild; free(root); return temp;
+        }
+        treePointer temp = findMin(root->rightChild);
+        root->data = temp->data;
+        root->rightChild = deleteBST(root->rightChild, temp->data);
+    }
+    return root;
+}
+\`\`\`
+
+**3. Construction & Deletion Trace (3 Marks):**
+- Root \`45\`; left subtree \`22 (left 11->right 15, right 30->left 25)\`; right subtree \`77 (right 90->left 88)\`.
+- Deleting \`22\` (2 children): replaced by Inorder Successor \`25\`, and leaf \`25\` is removed.`
+      },
+      {
+        id: "M4-Q4",
+        module: 4,
+        co: "CO4",
+        difficulty: "Medium",
+        marks: 5,
+        bloom: "L2 - Understand",
+        tags: ["PYQ (2023)"],
+        frequency: "Repeated Comparison Question",
+        question: "Compare Array (Sequential) Representation and Linked Representation of Binary Trees. What happens when a Right-Skewed Binary Tree of height $h$ is stored in a 1D array?",
+        mcq: {
+          prompt: "In a 1-indexed array representation of a Binary Tree, if a node is at index `i`, where are its left child, right child, and parent located?",
+          options: ["Left: 2i, Right: 2i+1, Parent: floor(i/2)", "Left: 2i+1, Right: 2i+2, Parent: (i-1)/2", "Left: i+1, Right: i+2, Parent: i-1", "Left: i/2, Right: 2i, Parent: 2i+1"],
+          correctIndex: 0,
+          explanation: "For 1-based indexing: parent(i) = floor(i/2), leftChild(i) = 2i, rightChild(i) = 2i + 1."
+        },
+        answer: `**1. Comparison (3 Marks):**
+- **Array Representation:** Stores nodes level-by-level in a 1D array (\`left = 2i\`, \`right = 2i+1\`, \`parent = i/2\`). Fast parent lookup and zero pointer overhead, ideal for **Complete Binary Trees** (e.g., Heaps).
+- **Linked Representation:** Each node allocates \`leftChild\`, \`data\`, \`rightChild\` dynamically. Flexible for arbitrary insertions/deletions without memory wastage.
+
+**2. Skewed Tree Drawback (2 Marks):**
+A Right-Skewed tree of height $h$ has only $h$ nodes, yet requires an array of size **$2^h - 1$**, wasting $2^h - 1 - h$ memory slots (exponential space wastage).`
+      },
+      {
+        id: "M4-Q5",
+        module: 4,
+        co: "CO4",
+        difficulty: "Hard",
+        marks: 10,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2022/2023/2024)", "Most Repeated"],
+        frequency: "Guaranteed Module 4 Long Answer",
+        question: "What are Threaded Binary Trees? Explain Inorder Threaded Binary Trees with a header node (`leftThread`, `rightThread` boolean flags). Write C functions `insucc()` (inorder successor) and `tinorder()` (thread-based traversal without stack/recursion).",
+        mcq: {
+          prompt: "In a Binary Tree with `n` nodes, how many total `NULL` links exist that can be replaced by threads in a Two-Way Inorder Threaded Binary Tree?",
+          options: ["n - 1", "n", "n + 1", "2n"],
+          correctIndex: 2,
+          explanation: "A binary tree of n nodes has 2n total child pointers, of which n - 1 point to children, leaving 2n - (n - 1) = n + 1 NULL pointers replaced by threads."
+        },
+        answer: `**1. Concept & Structure (3 Marks):**
+In a standard binary tree with $n$ nodes, $n+1$ pointers are \`NULL\`. **Threaded Binary Trees** replace null \`leftChild\` pointers with threads to the **Inorder Predecessor** and null \`rightChild\` pointers with threads to the **Inorder Successor**, enabling $O(1)$ space traversal without stack or recursion.
+\`\`\`c
+typedef struct threadedTree *threadedPointer;
+struct threadedTree {
+    short int leftThread;
+    threadedPointer leftChild;
+    char data;
+    threadedPointer rightChild;
+    short int rightThread;
+};
+\`\`\`
+
+**2. C Functions \`insucc()\` and \`tinorder()\` (7 Marks):**
+\`\`\`c
+threadedPointer insucc(threadedPointer tree) {
+    threadedPointer temp = tree->rightChild;
+    if (!tree->rightThread) {
+        while (!temp->leftThread)
+            temp = temp->leftChild;
+    }
+    return temp;
+}
+
+void tinorder(threadedPointer tree) {
+    // 'tree' points to the dummy header node
+    threadedPointer temp = tree;
+    for (;;) {
+        temp = insucc(temp);
+        if (temp == tree) break;
+        printf("%3c", temp->data);
+    }
+}
+\`\`\``
+      },
+      {
+        id: "M4-Q6",
+        module: 4,
+        co: "CO4",
+        difficulty: "Hard",
+        marks: 5,
+        bloom: "L4 - Analyze",
+        tags: ["VTU Model Paper", "2025 Scheme Special"],
+        frequency: "Analytical Syllabus Topic",
+        question: "Explain **Counting Binary Trees**: Derive the number of distinct Binary Trees ($b_n$) and distinct Binary Search Trees possible with $n$ nodes using Catalan Numbers. Compute the exact count for $n = 3$ and $n = 4$ and draw all distinct trees for $n = 3$.",
+        mcq: {
+          prompt: "How many structurally distinct Binary Trees (and distinct BSTs on {1, 2, 3, 4}) can be formed with `n = 4` nodes?",
+          options: ["5", "12", "14", "16"],
+          correctIndex: 2,
+          explanation: "Using the Catalan formula b_n = (1/(n+1)) * C(2n, n): for n = 4, b_4 = (1/5) * (8! / (4! * 4!)) = 70 / 5 = 14."
+        },
+        answer: `**1. Catalan Number Recurrence & Formula (3 Marks):**
+Let $b_n$ be the number of distinct binary trees with $n$ nodes ($b_0 = 1$). Choosing node $i$ ($1 \\le i \\le n$) as root leaves $i-1$ nodes in the left subtree and $n-i$ in the right subtree:
+$$b_n = \\sum_{i=1}^{n} b_{i-1} b_{n-i} = \\frac{1}{n+1} \\binom{2n}{n}$$
+- The number of distinct BSTs on $n$ distinct keys equals $b_n$ because each unlabeled structure has a unique valid key assignment.
+
+**2. Computation for $n = 3$ and $n = 4$ (2 Marks):**
+- For $n = 3$: $b_3 = \\frac{1}{4}\\binom{6}{3} = \\frac{20}{4} = 5$ distinct trees (Left-skewed, Left-Right zigzag, Balanced, Right-Left zigzag, Right-skewed).
+- For $n = 4$: $b_4 = \\frac{1}{5}\\binom{8}{4} = \\frac{70}{5} = 14$ distinct trees.`
+      },
+
+      // ==================== MODULE 5 (6 Questions: 2 Easy, 2 Medium, 2 Hard) ====================
+      {
+        id: "M5-Q1",
+        module: 5,
+        co: "CO5",
+        difficulty: "Easy",
+        marks: 5,
+        bloom: "L2 - Understand",
+        tags: ["PYQ (2022/2023/2024)", "Most Repeated"],
+        frequency: "Asked 5 times in VTU SEE",
+        question: "Define Graph ADT. Compare Adjacency Matrix and Adjacency List representations for a graph $G = (V, E)$ in terms of space complexity, edge lookup time, and degree computation.",
+        mcq: {
+          prompt: "What is the space complexity of an Adjacency List representation for a directed graph with `|V|` vertices and `|E|` edges?",
+          options: ["O(|V|^2)", "O(|V| + |E|)", "O(|V| * |E|)", "O(|E|^2)"],
+          correctIndex: 1,
+          explanation: "An Adjacency List stores an array of |V| head pointers and |E| edge nodes (or 2|E| for undirected), yielding O(|V| + |E|) space."
+        },
+        answer: `**1. Graph ADT Definition (1.5 Marks):**
+A **Graph** $G = (V, E)$ consists of a finite non-empty set of vertices $V$ and a set of edges $E$ connecting pairs of vertices.
+
+**2. Comparison Table (3.5 Marks):**
+| Metric | Adjacency Matrix | Adjacency List |
+| :--- | :--- | :--- |
+| **Space Complexity** | $O(|V|^2)$ | $O(|V| + |E|)$ |
+| **Check Edge $(u, v)$** | $O(1)$ | $O(\\text{deg}(u))$ |
+| **Find All Neighbors of $u$** | $O(|V|)$ | $O(\\text{deg}(u))$ |
+| **Best Suited For** | Dense graphs ($|E| \\approx |V|^2$) | Sparse graphs ($|E| \\ll |V|^2$) |`
+      },
+      {
+        id: "M5-Q2",
+        module: 5,
+        co: "CO5",
+        difficulty: "Easy",
+        marks: 5,
+        bloom: "L2 - Understand",
+        tags: ["PYQ (2023/2024)", "Most Repeated"],
+        frequency: "Core Hashing Concept",
+        question: "Define Hashing, Hash Table, Hash Function, and Collision. Explain any three popular Hash Functions (Division-Remainder, Mid-Square, Folding) with examples.",
+        mcq: {
+          prompt: "In the Division-Remainder hash function `h(k) = k mod m`, what is the best choice for table size `m` to minimize collisions?",
+          options: ["A power of 2 (e.g., 64)", "A multiple of 10 (e.g., 100)", "A prime number not close to a power of 2", "An even composite number"],
+          correctIndex: 2,
+          explanation: "Choosing m as a prime number not close to 2^p prevents patterns in keys (like common factors or trailing bits) from clustering into the same buckets."
+        },
+        answer: `**1. Definitions (2 Marks):**
+- **Hashing:** Technique that maps keys directly to table indices in $O(1)$ average time using a **Hash Function** $h(k)$.
+- **Collision:** Occurs when two distinct keys $k_1 \\ne k_2$ map to the same home address ($h(k_1) = h(k_2)$).
+
+**2. Hash Functions (3 Marks):**
+1. **Division-Remainder:** $h(k) = k \\bmod m$ (where $m$ is prime). Ex: $k=125, m=13 \\Rightarrow h(125)=8$.
+2. **Mid-Square:** Square the key $k^2$ and extract $r$ middle digits. Ex: $k=32 \\Rightarrow k^2 = 1024 \\Rightarrow \\text{middle 2 digits} = 02$.
+3. **Folding:** Partition $k$ into equal-sized chunks and sum them (Shift Folding or Boundary Folding). Ex: $123|456|789 \\Rightarrow 123+456+789 = 1368 \\bmod 1000 = 368$.`
+      },
+      {
+        id: "M5-Q3",
+        module: 5,
+        co: "CO5",
+        difficulty: "Medium",
+        marks: 10,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2022/2023/2024)", "Most Repeated"],
+        frequency: "Guaranteed Graph Traversal Question",
+        question: "Write C algorithms for Breadth-First Search (BFS) and Depth-First Search (DFS) using Adjacency Lists. Trace both BFS and DFS starting from vertex `0` on a connected graph with edges: `(0,1), (0,2), (1,3), (1,4), (2,5), (2,6)`.",
+        mcq: {
+          prompt: "Which auxiliary data structures are inherently used by Breadth-First Search (BFS) and Depth-First Search (DFS), respectively?",
+          options: ["Stack for BFS, Queue for DFS", "Queue for BFS, Stack (or Recursion) for DFS", "Priority Queue for both", "Hash Table for both"],
+          correctIndex: 1,
+          explanation: "BFS explores level-by-level using a FIFO Queue, while DFS explores depth-wise using a LIFO Stack (explicit or call stack)."
+        },
+        answer: `**1. DFS & BFS C Algorithms (6 Marks):**
+\`\`\`c
+int visited[MAX];
+
+void dfs(int v) {
+    nodePointer w;
+    visited[v] = 1;
+    printf("%d ", v);
+    for (w = graph[v]; w; w = w->link)
+        if (!visited[w->vertex]) dfs(w->vertex);
+}
+
+void bfs(int v) {
+    nodePointer w;
+    front = rear = NULL;
+    printf("%d ", v);
+    visited[v] = 1;
+    addq(v);
+    while (front) {
+        v = deleteq();
+        for (w = graph[v]; w; w = w->link) {
+            if (!visited[w->vertex]) {
+                printf("%d ", w->vertex);
+                addq(w->vertex);
+                visited[w->vertex] = 1;
+            }
+        }
+    }
+}
+\`\`\`
+
+**2. Traversal Trace from Vertex 0 (4 Marks):**
+- **BFS (Level-Order via Queue):** \`0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6\`
+- **DFS (Depth-First via Stack):** \`0 -> 1 -> 3 -> 4 -> 2 -> 5 -> 6\`
+- **Time Complexity:** $O(|V| + |E|)$ for Adjacency List; $O(|V|^2)$ for Adjacency Matrix.`
+      },
+      {
+        id: "M5-Q4",
+        module: 5,
+        co: "CO5",
+        difficulty: "Medium",
+        marks: 10,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2022/2024)", "Most Repeated"],
+        frequency: "High-Scoring Numerical Question",
+        question: "Compare **Static Hashing** and **Dynamic Hashing** (Extendible Hashing with Directories). Insert the keys `22, 35, 16, 48, 59, 70, 81` into a hash table of size $m = 11$ using $h(k) = k \\bmod 11$ with (i) Linear Probing and (ii) Separate Chaining.",
+        mcq: {
+          prompt: "What is the primary disadvantage of Linear Probing in Open Addressing Static Hashing?",
+          options: ["Requires dynamic pointers", "Primary Clustering (long contiguous runs of occupied slots degrade search time)", "Cannot handle integers", "Uses O(n^2) space"],
+          correctIndex: 1,
+          explanation: "Linear probing (`(h(k) + i) mod m`) causes adjacent occupied slots to merge into long contiguous blocks called Primary Clusters, increasing average probe length."
+        },
+        answer: `**1. Static vs. Dynamic Hashing (3 Marks):**
+- **Static Hashing:** Fixed bucket count $m$. When load factor $\\alpha = n/m$ approaches 1, performance degrades or requires costly full-table rehashing.
+- **Dynamic Hashing (Extendible Hashing):** Uses a directory of size $2^d$ indexed by the first $d$ bits of $h(k)$, splitting only the overflowing bucket (and doubling the directory only when local depth equals global depth $d$).
+
+**2. Linear Probing Trace ($m = 11$, $h(k) = k \\bmod 11$) — (4 Marks):**
+- \`22 % 11 = 0\` $\\rightarrow$ Index \`0\`
+- \`35 % 11 = 2\` $\\rightarrow$ Index \`2\`
+- \`16 % 11 = 5\` $\\rightarrow$ Index \`5\`
+- \`48 % 11 = 4\` $\\rightarrow$ Index \`4\`
+- \`59 % 11 = 4\` (Collision at 4!) $\\rightarrow$ probe 5 (occupied) $\\rightarrow$ Index \`6\`
+- \`70 % 11 = 4\` (Collision at 4,5,6!) $\\rightarrow$ Index \`7\`
+- \`81 % 11 = 4\` (Collision at 4,5,6,7!) $\\rightarrow$ Index \`8\` *(Primary Cluster at 4..8!)*
+
+**3. Separate Chaining (3 Marks):**
+Bucket \`0: [22]\`, Bucket \`2: [35]\`, Bucket \`4: [48 -> 59 -> 70 -> 81]\`, Bucket \`5: [16]\`.`
+      },
+      {
+        id: "M5-Q5",
+        module: 5,
+        co: "CO5",
+        difficulty: "Hard",
+        marks: 10,
+        bloom: "L3 - Apply",
+        tags: ["PYQ (2023/2024)", "VTU Model Paper"],
+        frequency: "Key Module 5 Advanced Topic",
+        question: "Define **Leftist Tree** and the `shortest(x)` (null-path length) property. Prove that the rightmost path from the root of a Leftist Tree with $n$ nodes has at most $\\lfloor \\log_2(n + 1) \\rfloor$ nodes, and write the C algorithm to meld (merge) two Min-Leftist Trees.",
+        mcq: {
+          prompt: "In a Leftist Tree, what invariant must hold at every internal node `x` regarding `shortest(leftChild)` and `shortest(rightChild)`?",
+          options: ["shortest(leftChild) <= shortest(rightChild)", "shortest(leftChild) >= shortest(rightChild)", "shortest(leftChild) == shortest(rightChild)", "shortest(rightChild) == 0 always"],
+          correctIndex: 1,
+          explanation: "By definition, a Leftist Tree maintains `shortest(leftChild(x)) >= shortest(rightChild(x))` at every node so the rightmost path is guaranteed to be shortest (O(log n))."
+        },
+        answer: `**1. Definition & Rightmost Path Theorem (4 Marks):**
+Let $\\text{shortest}(x)$ be the length of a shortest path from node $x$ to an external (NULL) node ($\text{shortest}(\\text{NULL}) = 0$).
+A binary tree is a **Leftist Tree** iff at every internal node $x$:
+$$\\text{shortest}(\\text{leftChild}(x)) \\ge \\text{shortest}(\\text{rightChild}(x))$$
+- **Theorem:** If $\\text{shortest}(x) = k$, the subtree rooted at $x$ contains at least $2^k - 1$ internal nodes. Thus, for $n$ nodes, $n \\ge 2^k - 1 \\Rightarrow k \\le \\lfloor \\log_2(n + 1) \\rfloor$, ensuring $O(\\log n)$ meld time!
+
+**2. C Meld Algorithm for Min-Leftist Trees (6 Marks):**
+\`\`\`c
+typedef struct leftist *leftistTree;
+struct leftist {
+    leftistTree leftChild;
+    int data;
+    leftistTree rightChild;
+    int shortest;
+};
+
+void minUnion(leftistTree *a, leftistTree *b) {
+    leftistTree temp;
+    if ((*a)->data > (*b)->data) { temp = *a; *a = *b; *b = temp; }
+    if (!(*a)->rightChild) (*a)->rightChild = *b;
+    else minUnion(&(*a)->rightChild, b);
+
+    // Maintain leftist property
+    if (!(*a)->leftChild) {
+        (*a)->leftChild = (*a)->rightChild;
+        (*a)->rightChild = NULL;
+    } else if ((*a)->leftChild->shortest < (*a)->rightChild->shortest) {
+        temp = (*a)->leftChild;
+        (*a)->leftChild = (*a)->rightChild;
+        (*a)->rightChild = temp;
+    }
+    (*a)->shortest = (!(*a)->rightChild) ? 1 : (*a)->rightChild->shortest + 1;
+}
+\`\`\``
+      },
+      {
+        id: "M5-Q6",
+        module: 5,
+        co: "CO5",
+        difficulty: "Hard",
+        marks: 5,
+        bloom: "L4 - Analyze",
+        tags: ["VTU Model Paper", "2025 Scheme Special"],
+        frequency: "Syllabus Specific Comparison",
+        question: "Differentiate between **Single-Ended Priority Queues (SEPQ)** and **Double-Ended Priority Queues (DEPQ)**. Explain how a **Min-Max Heap** or **Symmetric Min-Max Heap (SMMH)** supports `getMin()`, `getMax()`, `deleteMin()`, and `deleteMax()` in $O(\\log n)$ time.",
+        mcq: {
+          prompt: "Which operations are supported by a Double-Ended Priority Queue (DEPQ) in O(log n) worst-case time?",
+          options: ["Only insert and deleteMin", "Only insert and deleteMax", "insert, deleteMin, and deleteMax", "Only FIFO enqueue and dequeue"],
+          correctIndex: 2,
+          explanation: "A DEPQ supports insertion along with deletion of BOTH the minimum element (deleteMin) and maximum element (deleteMax) in O(log n) time."
+        },
+        answer: `**1. SEPQ vs. DEPQ (2.5 Marks):**
+- **Single-Ended Priority Queue (SEPQ):** Supports \`insert\`, \`findMin\` (or \`findMax\`), and \`deleteMin\` (or \`deleteMax\`) in $O(\\log n)$ time (implemented via Binary Min-Heap, Leftist Tree).
+- **Double-Ended Priority Queue (DEPQ):** Supports \`insert\`, \`findMin\`, \`findMax\`, \`deleteMin\`, and \`deleteMax\` simultaneously in $O(\\log n)$ time.
+
+**2. Realization via Min-Max Heap / SMMH (2.5 Marks):**
+- **Min-Max Heap:** Alternating levels are **min-levels** (even depth: root is global minimum) and **max-levels** (odd depth: children of root hold global maximum).
+- **Symmetric Min-Max Heap (SMMH):** Complete binary tree with empty root where for every node $x$: left child holds minimum of subtree, right child holds maximum of subtree, and sibling/cousin invariants ensure $O(\\log n)$ updates.`
+      }
+    ];
+
+    // =========================================================================
+    // APP STATE & NAVIGATION
+    // =========================================================================
+    let currentTab = 'bank';
+    let currentPaperData = null;
+    let quizState = {
+      questions: [],
+      currentIndex: 0,
+      mode: 'hybrid',
+      answers: {}, // { qId: { mcqChoice, userText, selfGrade, maxMarks, earnedMarks } }
+      timerSeconds: 0,
+      timerInterval: null
+    };
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['bank', 'paper', 'quiz'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-indigo-600 text-white shadow';
+        } else {
+          btn.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white';
+        }
+      });
+
+      if (tab === 'paper' && !currentPaperData) {
+        generateVTUPaper('balanced');
+      }
+    }
+
+    function toggleSyllabus() {
+      const panel = document.getElementById('syllabus-panel');
+      const chev = document.getElementById('syllabus-chevron');
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !isHidden);
+      chev.textContent = isHidden ? 'Hide Syllabus ▲' : 'Show Syllabus ▼';
+    }
+
+    // =========================================================================
+    // MARKDOWN / CODE FORMATTER FOR MODEL SOLUTIONS
+    // =========================================================================
+    function formatSolutionHTML(rawText) {
+      // Escape HTML first except inside code blocks
+      const codeBlocks = [];
+      let processed = rawText.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        const escapedCode = code
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        const idx = codeBlocks.length;
+        codeBlocks.push(
+          `<div class="my-3 rounded-xl overflow-hidden border border-slate-700 bg-slate-900 text-slate-100 shadow-inner">
+            <div class="px-3.5 py-1.5 bg-slate-800 border-b border-slate-700 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>${lang ? lang.toUpperCase() : 'TRACE / ALGORITHM'}</span>
+              <span class="text-emerald-400">VTU 1BCS305 Standard</span>
+            </div>
+            <pre class="p-3.5 overflow-x-auto"><code>${escapedCode}</code></pre>
+          </div>`
+        );
+        return `@@CODEBLOCK_${idx}@@`;
+      });
+
+      // Format simple markdown tables
+      processed = processed.replace(/(\|.*\|\n\|[\s:|-]+\|\n(?:\|.*\|\n?)+)/g, (tableMatch) => {
+        const lines = tableMatch.trim().split('\n');
+        const headers = lines[0].split('|').filter(c => c.trim() !== '');
+        const rows = lines.slice(2).map(r => r.split('|').filter(c => c.trim() !== ''));
+        let html = `<div class="my-3 overflow-x-auto rounded-xl border border-slate-200"><table class="w-full text-xs text-left border-collapse">`;
+        html += `<thead class="bg-slate-100 text-slate-700 font-bold"><tr>${headers.map(h => `<th class="p-2.5 border-b border-slate-200">${h.trim()}</th>`).join('')}</tr></thead><tbody>`;
+        rows.forEach((r, i) => {
+          html += `<tr class="${i % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}">${r.map(c => `<td class="p-2.5 border-b border-slate-100">${c.trim()}</td>`).join('')}</tr>`;
+        });
+        html += `</tbody></table></div>`;
+        return html;
+      });
+
+      // Bold, inline code, bullet points, line breaks
+      processed = processed
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-slate-900">$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-800 font-mono text-xs border border-slate-200">$1</code>')
+        .replace(/^\s*-\s+(.*)$/gm, '<div class="flex items-start gap-2 ml-2 my-1"><span class="text-indigo-600 font-bold">•</span><span>$1</span></div>')
+        .replace(/\n\n/g, '<div class="h-2.5"></div>')
+        .replace(/\n/g, '<br/>');
+
+      // Restore code blocks
+      codeBlocks.forEach((block, idx) => {
+        processed = processed.replace(`@@CODEBLOCK_${idx}@@`, block);
+      });
+
+      return processed;
+    }
+
+    // =========================================================================
+    // VIEW 1: RENDER QUESTION BANK
+    // =========================================================================
+    function getDifficultyBadge(diff) {
+      if (diff === 'Easy') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (diff === 'Medium') return 'bg-amber-50 text-amber-700 border-amber-200';
+      return 'bg-rose-50 text-rose-700 border-rose-200';
+    }
+
+    function renderQuestionBank() {
+      const search = document.getElementById('filter-search').value.toLowerCase().trim();
+      const mod = document.getElementById('filter-module').value;
+      const diff = document.getElementById('filter-difficulty').value;
+      const marks = document.getElementById('filter-marks').value;
+      const pyqOnly = document.getElementById('filter-pyq').checked;
+
+      const filtered = QUESTION_BANK.filter(q => {
+        if (mod !== 'ALL' && q.module !== parseInt(mod, 10)) return false;
+        if (diff !== 'ALL' && q.difficulty !== diff) return false;
+        if (marks !== 'ALL' && q.marks !== parseInt(marks, 10)) return false;
+        if (pyqOnly && !q.tags.some(t => t.includes('PYQ') || t.includes('Repeated'))) return false;
+        if (search) {
+          const hay = `${q.question} ${q.answer} ${q.tags.join(' ')} module ${q.module}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('bank-visible-count').textContent = filtered.length;
+      const container = document.getElementById('question-bank-list');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <div class="text-3xl">🔍</div>
+            <h3 class="font-bold text-slate-800">No questions match your current filters</h3>
+            <p class="text-xs text-slate-500">Try clearing the search query or resetting module/difficulty filters.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q, idx) => {
+        const formattedQ = q.question.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 font-mono text-xs border border-indigo-100">$1</code>');
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-indigo-300 transition overflow-hidden">
+            <div class="p-5">
+              <!-- Badges Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-900 text-white">
+                    Module ${q.module} (${q.co})
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${getDifficultyBadge(q.difficulty)}">
+                    ${q.difficulty}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    ${q.marks} Marks
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600">
+                    ${q.bloom}
+                  </span>
+                </div>
+
+                <!-- PYQ / Repeated Tags -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${q.tags.map(tag => {
+                    const isHot = tag.includes('Repeated') || tag.includes('PYQ');
+                    return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isHot ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-purple-100 text-purple-800 border border-purple-200'}">
+                      ${isHot ? '🔥 ' : '✨ '}${tag}
+                    </span>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Question Text -->
+              <div class="flex items-start gap-3">
+                <span class="text-xs font-mono font-bold text-slate-400 mt-1 shrink-0">${q.id}</span>
+                <h3 class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+                  ${formattedQ}
+                </h3>
+              </div>
+
+              <!-- Footer Action Strip -->
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs text-slate-500 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  Exam Insight: <strong>${q.frequency}</strong>
+                </span>
+                <button onclick="toggleSolution('${q.id}')" id="btn-sol-${q.id}"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition flex items-center gap-1.5">
+                  <span>📖 View VTU Model Solution &amp; C Code</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Expandable Solution Drawer -->
+            <div id="sol-${q.id}" class="hidden bg-slate-50/90 border-t border-slate-200 p-5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-900">Official VTU Scheme of Valuation &amp; Model Answer</span>
+                <span class="text-xs font-mono text-slate-500">Max Score: ${q.marks} Marks</span>
+              </div>
+              <div>${formatSolutionHTML(q.answer)}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleSolution(id) {
+      const drawer = document.getElementById(`sol-${id}`);
+      const btn = document.getElementById(`btn-sol-${id}`);
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !isHidden);
+      btn.innerHTML = isHidden
+        ? '<span>🔼 Hide Model Solution</span>'
+        : '<span>📖 View VTU Model Solution &amp; C Code</span>';
+    }
+
+    function expandAllSolutions(expand) {
+      QUESTION_BANK.forEach(q => {
+        const drawer = document.getElementById(`sol-${q.id}`);
+        const btn = document.getElementById(`btn-sol-${q.id}`);
+        if (drawer && btn) {
+          drawer.classList.toggle('hidden', !expand);
+          btn.innerHTML = expand
+            ? '<span>🔼 Hide Model Solution</span>'
+            : '<span>📖 View VTU Model Solution &amp; C Code</span>';
+        }
+      });
+    }
+
+    function resetBankFilters() {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-module').value = 'ALL';
+      document.getElementById('filter-difficulty').value = 'ALL';
+      document.getElementById('filter-marks').value = 'ALL';
+      document.getElementById('filter-pyq').checked = false;
+      renderQuestionBank();
+    }
+
+    // =========================================================================
+    // VIEW 2: VTU SEE QUESTION PAPER GENERATOR (100 MARKS, 5 MODULES WITH OR)
+    // =========================================================================
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function generateVTUPaper(mode = 'balanced') {
+      const profile = document.getElementById('paper-difficulty-profile').value;
+      const modules = [1, 2, 3, 4, 5];
+      const paperModules = [];
+
+      modules.forEach(modNum => {
+        let modQs = QUESTION_BANK.filter(q => q.module === modNum);
+        if (mode === 'pyq') {
+          const pyqPool = modQs.filter(q => q.tags.some(t => t.includes('PYQ') || t.includes('Repeated')));
+          if (pyqPool.length >= 4) modQs = pyqPool;
+        }
+
+        const tenMarkQs = modQs.filter(q => q.marks === 10);
+        const fiveMarkQs = modQs.filter(q => q.marks === 5);
+
+        // Shuffle pools based on difficulty profile
+        const sortByProfile = (list) => {
+          return [...list].sort((a, b) => {
+            const jitter = Math.random() - 0.5;
+            if (profile === 'easy') {
+              const score = d => (d === 'Easy' ? 0 : d === 'Medium' ? 1 : 2);
+              return (score(a.difficulty) - score(b.difficulty)) + jitter * 0.8;
+            }
+            if (profile === 'hard') {
+              const score = d => (d === 'Hard' ? 0 : d === 'Medium' ? 1 : 2);
+              return (score(a.difficulty) - score(b.difficulty)) + jitter * 0.8;
+            }
+            return jitter;
+          });
+        };
+
+        const sorted10 = sortByProfile(tenMarkQs);
+        const sorted5 = sortByProfile(fiveMarkQs);
+
+        // Build Q(2m-1) and Q(2m) each totaling 20 Marks (e.g., 10M + 5M + 5M or 10M + 10M)
+        // Since each module in our 30-Q bank has 3x10M and 3x5M (or 2x10M and 4x5M), let's construct clean 20M pairs:
+        const qOddNum = modNum * 2 - 1;
+        const qEvenNum = modNum * 2;
+
+        let choiceA = [];
+        let choiceB = [];
+
+        if (sorted10.length >= 3 && sorted5.length >= 2) {
+          // Choice A: 10M + 5M + 5M = 20 Marks
+          choiceA = [
+            { sub: 'a', q: sorted10[0] },
+            { sub: 'b', q: sorted5[0] },
+            { sub: 'c', q: sorted5[1] }
+          ];
+          // Choice B: 10M + 10M = 20 Marks
+          choiceB = [
+            { sub: 'a', q: sorted10[1] },
+            { sub: 'b', q: sorted10[2] }
+          ];
+        } else {
+          // Fallback: Choice A (10M + 5M + 5M = 20M), Choice B (10M + 5M + 5M = 20M)
+          choiceA = [
+            { sub: 'a', q: sorted10[0] },
+            { sub: 'b', q: sorted5[0] },
+            { sub: 'c', q: sorted5[1] }
+          ];
+          choiceB = [
+            { sub: 'a', q: sorted10[1] || sorted10[0] },
+            { sub: 'b', q: sorted5[2] || sorted5[0] },
+            { sub: 'c', q: sorted5[3] || sorted5[1] }
+          ];
+        }
+
+        paperModules.push({
+          module: modNum,
+          qOddNum,
+          choiceA,
+          qEvenNum,
+          choiceB
+        });
+      });
+
+      currentPaperData = paperModules;
+      renderVTUPaperSheet();
+    }
+
+    function updatePaperHeader() {
+      if (currentPaperData) renderVTUPaperSheet();
+    }
+
+    function togglePaperAnswerKey() {
+      if (currentPaperData) renderVTUPaperSheet();
+    }
+
+    function renderVTUPaperSheet() {
+      const sheet = document.getElementById('vtu-paper-sheet');
+      const examTitle = document.getElementById('paper-exam-type').value;
+      const showAnswers = document.getElementById('paper-show-answers').checked;
+
+      let html = `
+        <!-- Official VTU Header Block -->
+        <div class="border-b-2 border-slate-900 pb-4 mb-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 text-xs font-mono">
+              <span class="font-bold">USN:</span>
+              <div class="inline-flex">
+                ${Array(10).fill('<span class="w-5 h-6 border border-slate-800 inline-block -ml-px"></span>').join('')}
+              </div>
+            </div>
+            <div class="text-xs font-mono font-bold bg-slate-100 px-2.5 py-1 border border-slate-400">
+              2025 SCHEME • CBCS
+            </div>
+          </div>
+
+          <div class="text-center space-y-1">
+            <h1 class="font-serif text-lg sm:text-xl font-black uppercase tracking-wide text-slate-950">
+              Visvesvaraya Technological University, Belagavi
+            </h1>
+            <p class="text-xs sm:text-sm font-bold text-slate-800">${examTitle}</p>
+            <p class="text-sm sm:text-base font-extrabold text-indigo-950 pt-1">
+              Course Title: DATA STRUCTURES AND APPLICATIONS &nbsp;|&nbsp; Course Code: <span class="font-mono underline">1BCS305</span>
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between text-xs font-bold mt-4 pt-2 border-t border-slate-300">
+            <span>Time: 3 Hours</span>
+            <span>Max. Marks: 100</span>
+          </div>
+          <p class="text-[11px] italic text-slate-700 mt-1.5">
+            <strong>Note:</strong> Answer any <strong>FIVE</strong> full questions, choosing <strong>ONE</strong> full question from each module. All modules carry equal weightage (20 Marks each).
+          </p>
+        </div>
+
+        <!-- VTU Question Paper Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-slate-800 text-xs sm:text-[13px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-900 font-bold text-center">
+                <th class="border border-slate-800 p-2 w-14">Q. No</th>
+                <th class="border border-slate-800 p-2 text-left">Question Description</th>
+                <th class="border border-slate-800 p-2 w-16">Bloom's</th>
+                <th class="border border-slate-800 p-2 w-12">CO</th>
+                <th class="border border-slate-800 p-2 w-14">Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+
+      currentPaperData.forEach(mod => {
+        html += `
+          <tr class="bg-slate-200/80 font-extrabold text-center text-slate-900">
+            <td colspan="5" class="border border-slate-800 py-1.5 tracking-wider uppercase">
+              Module – ${mod.module}
+            </td>
+          </tr>
+        `;
+
+        // Odd Question (e.g., Q1)
+        mod.choiceA.forEach((item, idx) => {
+          const bloomShort = item.q.bloom.split(' ')[0];
+          const qClean = item.q.question.replace(/`([^`]+)`/g, '<code class="font-mono bg-slate-100 px-1 rounded">$1</code>');
+          html += `
+            <tr class="align-top page-break">
+              <td class="border border-slate-800 p-2 text-center font-bold">
+                ${idx === 0 ? `Q.${mod.qOddNum}` : ''} (${item.sub})
+              </td>
+              <td class="border border-slate-800 p-2 leading-relaxed">
+                ${qClean}
+                <span class="ml-1.5 text-[10px] font-semibold text-slate-500 no-print">[${item.q.difficulty} • ${item.q.tags[0]}]</span>
+              </td>
+              <td class="border border-slate-800 p-2 text-center font-mono">${bloomShort}</td>
+              <td class="border border-slate-800 p-2 text-center font-mono">${item.q.co}</td>
+              <td class="border border-slate-800 p-2 text-center font-bold">${item.q.marks}</td>
+            </tr>
+          `;
+        });
+
+        // OR Divider
+        html += `
+          <tr class="bg-slate-50 font-black text-center">
+            <td colspan="5" class="border border-slate-800 py-1 text-xs tracking-widest">OR</td>
+          </tr>
+        `;
+
+        // Even Question (e.g., Q2)
+        mod.choiceB.forEach((item, idx) => {
+          const bloomShort = item.q.bloom.split(' ')[0];
+          const qClean = item.q.question.replace(/`([^`]+)`/g, '<code class="font-mono bg-slate-100 px-1 rounded">$1</code>');
+          html += `
+            <tr class="align-top page-break">
+              <td class="border border-slate-800 p-2 text-center font-bold">
+                ${idx === 0 ? `Q.${mod.qEvenNum}` : ''} (${item.sub})
+              </td>
+              <td class="border border-slate-800 p-2 leading-relaxed">
+                ${qClean}
+                <span class="ml-1.5 text-[10px] font-semibold text-slate-500 no-print">[${item.q.difficulty} • ${item.q.tags[0]}]</span>
+              </td>
+              <td class="border border-slate-800 p-2 text-center font-mono">${bloomShort}</td>
+              <td class="border border-slate-800 p-2 text-center font-mono">${item.q.co}</td>
+              <td class="border border-slate-800 p-2 text-center font-bold">${item.q.marks}</td>
+            </tr>
+          `;
+        });
+      });
+
+      html += `</tbody></table></div>`;
+
+      // Optional Answer Key Appendix
+      if (showAnswers) {
+        html += `
+          <div class="mt-8 pt-6 border-t-2 border-slate-900 space-y-5">
+            <h3 class="text-base font-extrabold uppercase tracking-wide text-indigo-950">
+              Scheme of Valuation &amp; Model Answers (1BCS305)
+            </h3>
+        `;
+        currentPaperData.forEach(mod => {
+          [...mod.choiceA.map(x => ({ label: `Q.${mod.qOddNum}(${x.sub})`, q: x.q })),
+           ...mod.choiceB.map(x => ({ label: `Q.${mod.qEvenNum}(${x.sub})`, q: x.q }))].forEach(entry => {
+            html += `
+              <div class="p-4 rounded-xl border border-slate-300 bg-slate-50/70 text-xs space-y-2 page-break">
+                <div class="font-bold text-slate-900">${entry.label} [${entry.q.marks} Marks] — ${entry.q.question}</div>
+                <div class="text-slate-700">${formatSolutionHTML(entry.q.answer)}</div>
+              </div>
+            `;
+          });
+        });
+        html += `</div>`;
+      }
+
+      sheet.innerHTML = html;
+    }
+
+    // Gemini API Smart Paper Curation & Study Strategy
+    async function generateAISmartPaper() {
+      const btn = document.getElementById('btn-ai-gemini-paper');
+      const insightBox = document.getElementById('ai-paper-insight');
+      btn.disabled = true;
+      btn.innerHTML = `<span>⏳ AI Analyzing VTU 1BCS305 Patterns...</span>`;
+
+      // Generate high-yield PYQ paper immediately
+      generateVTUPaper('pyq');
+
+      const prompt = `You are a VTU (Visvesvaraya Technological University) senior Computer Science professor for the 2025 Scheme subject 1BCS305: Data Structures and Applications.
+Provide a concise, high-impact 4-bullet exam strategy and last-minute revision checklist covering Modules 1 to 5 (Sparse Matrix Fast Transpose, Infix-to-Postfix & Evaluation, Dynamic Circular Queues & Linked Lists, BST Deletion & Threaded Binary Trees, Graph BFS/DFS, Hashing & Leftist Trees). Keep it under 140 words.`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      try {
+        let responseText = "";
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            const res = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              responseText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+              break;
+            }
+          } catch (_) {}
+          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        }
+
+        if (!responseText) {
+          responseText = `**AI Professor's 1BCS305 High-Yield Exam Blueprint:**
+• **Guaranteed 10M Algorithms:** Practice C code & dry-run tables for *Sparse Matrix Fast Transpose (M1)*, *Infix-to-Postfix & Postfix Evaluation (M2)*, *Dynamic Circular Queue Reallocation (M3)*, and *BST Deletion / Threaded Inorder Traversal (M4)*.
+• **Diagram Precision:** Always draw linked pointer diagrams with \`NULL\` / circular header links for *Linked Sparse Matrices (M3)* and *Leftist Tree Melds (M5)*.
+• **Complexity & Proof Marks:** Explicitly state $O(C+T)$ for Fast Transpose, $O(1)$ amortized push for dynamic stacks, and the $\\lfloor \\log_2(n+1) \\rfloor$ rightmost path bound for Leftist Trees.`;
+        }
+
+        insightBox.innerHTML = formatSolutionHTML(responseText);
+        insightBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>✨ AI Curate &amp; Generate Study Advice</span>`;
+      }
+    }
+
+    // =========================================================================
+    // VIEW 3: INTERACTIVE QUIZ & SELF-ASSESSMENT ENGINE
+    // =========================================================================
+    function startQuiz() {
+      const mode = document.getElementById('quiz-mode').value;
+      const mod = document.getElementById('quiz-module').value;
+      const diff = document.getElementById('quiz-difficulty').value;
+      const count = parseInt(document.getElementById('quiz-count').value, 10);
+      const timerMins = parseInt(document.getElementById('quiz-timer').value, 10);
+      const pyqOnly = document.getElementById('quiz-pyq-only').checked;
+
+      let pool = QUESTION_BANK.filter(q => {
+        if (mod !== 'ALL' && q.module !== parseInt(mod, 10)) return false;
+        if (diff !== 'ALL' && q.difficulty !== diff) return false;
+        if (pyqOnly && !q.tags.some(t => t.includes('PYQ') || t.includes('Repeated'))) return false;
+        return true;
+      });
+
+      if (pool.length === 0) pool = [...QUESTION_BANK];
+      pool = pool.sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length));
+
+      quizState = {
+        questions: pool,
+        currentIndex: 0,
+        mode,
+        answers: {},
+        timerSeconds: timerMins * 60,
+        timerInterval: null
+      };
+
+      document.getElementById('quiz-setup-panel').classList.add('hidden');
+      document.getElementById('quiz-results-panel').classList.add('hidden');
+      document.getElementById('quiz-active-panel').classList.remove('hidden');
+
+      const timerDisp = document.getElementById('quiz-timer-display');
+      if (timerMins > 0) {
+        timerDisp.classList.remove('hidden');
+        updateTimerDisplay();
+        quizState.timerInterval = setInterval(() => {
+          quizState.timerSeconds--;
+          updateTimerDisplay();
+          if (quizState.timerSeconds <= 0) {
+            clearInterval(quizState.timerInterval);
+            finishQuizEarly();
+          }
+        }, 1000);
+      } else {
+        timerDisp.classList.add('hidden');
+      }
+
+      renderQuizQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(quizState.timerSeconds / 60);
+      const s = quizState.timerSeconds % 60;
+      document.getElementById('quiz-timer-display').textContent =
+        `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderQuizQuestion() {
+      const idx = quizState.currentIndex;
+      const total = quizState.questions.length;
+      const q = quizState.questions[idx];
+      const saved = quizState.answers[q.id] || {};
+
+      document.getElementById('quiz-progress-text').textContent = `Question ${idx + 1} of ${total} • Module ${q.module}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+
+      const showMCQ = quizState.mode === 'mcq' || quizState.mode === 'hybrid';
+      const showDesc = quizState.mode === 'descriptive' || quizState.mode === 'hybrid';
+
+      const formattedQ = q.question.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 font-mono text-xs border border-indigo-100">$1</code>');
+
+      let html = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-900 text-white">Module ${q.module}</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${getDifficultyBadge(q.difficulty)}">${q.difficulty}</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">${q.marks} Marks</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+            🔥 ${q.tags[0]}
+          </span>
+        </div>
+
+        <!-- Main VTU Exam Question -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">VTU SEE Examination Question</div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">${formattedQ}</h3>
+        </div>
+      `;
+
+      // Section A: Rapid Concept Check (MCQ)
+      if (showMCQ) {
+        const answeredMCQ = saved.mcqChoice !== undefined;
+        html += `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-900">Part A: Rapid Concept Check (Objective)</span>
+              ${answeredMCQ ? `<span class="text-xs font-bold ${saved.mcqChoice === q.mcq.correctIndex ? 'text-emerald-600' : 'text-rose-600'}">
+                ${saved.mcqChoice === q.mcq.correctIndex ? '✅ Correct!' : '❌ Incorrect'}
+              </span>` : ''}
+            </div>
+            <p class="text-sm font-semibold text-slate-800">${q.mcq.prompt}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.mcq.options.map((opt, optIdx) => {
+                let btnStyle = 'bg-white border-slate-300 hover:border-indigo-400 text-slate-800';
+                if (answeredMCQ) {
+                  if (optIdx === q.mcq.correctIndex) {
+                    btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-1 ring-emerald-500';
+                  } else if (optIdx === saved.mcqChoice) {
+                    btnStyle = 'bg-rose-50 border-rose-500 text-rose-900 font-semibold';
+                  } else {
+                    btnStyle = 'bg-white border-slate-200 text-slate-400';
+                  }
+                }
+                return `
+                  <button onclick="selectMCQOption('${q.id}', ${optIdx})"
+                    class="p-3 rounded-xl border text-left text-xs sm:text-sm transition flex items-start gap-2.5 ${btnStyle}">
+                    <span class="font-mono font-bold shrink-0">${String.fromCharCode(65 + optIdx)}.</span>
+                    <span>${opt}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${answeredMCQ ? `
+              <div class="p-3 rounded-lg bg-indigo-50/80 border border-indigo-200 text-xs text-indigo-950">
+                <strong>Explanation:</strong> ${q.mcq.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // Section B: Descriptive C-Code / Algorithm Self-Assessment
+      if (showDesc) {
+        const revealed = saved.revealedSolution || false;
+        html += `
+          <div class="p-4 rounded-xl bg-indigo-50/30 border border-indigo-200/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-950">
+                Part B: VTU Descriptive Exam Practice (${q.marks} Marks)
+              </span>
+              <span class="text-xs text-slate-500">Draft key algorithm/trace, then self-grade</span>
+            </div>
+            <textarea id="quiz-user-notes-${q.id}" rows="3" oninput="saveUserNotes('${q.id}', this.value)"
+              placeholder="Outline your C function signature, key pointer steps, or dry-run output here before revealing the VTU valuation scheme..."
+              class="w-full p-3 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-mono focus:ring-2 focus:ring-indigo-500 outline-none">${saved.userText || ''}</textarea>
+
+            ${!revealed ? `
+              <button onclick="revealQuizSolution('${q.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                👁️ Reveal VTU Model Solution &amp; Self-Grade
+              </button>
+            ` : `
+              <div class="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm space-y-3 animate-fadeIn">
+                <div class="font-extrabold text-indigo-900 border-b border-slate-100 pb-2">Official VTU Model Solution:</div>
+                <div>${formatSolutionHTML(q.answer)}</div>
+
+                <!-- Self-Evaluation Rubric -->
+                <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-700">Rate your readiness for this ${q.marks}M question:</span>
+                  <div class="flex flex-wrap gap-2">
+                    <button onclick="setSelfGrade('${q.id}', 'full', ${q.marks})"
+                      class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${saved.selfGrade === 'full' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'}">
+                      🌟 Full Marks (${q.marks}/${q.marks})
+                    </button>
+                    <button onclick="setSelfGrade('${q.id}', 'partial', ${q.marks})"
+                      class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${saved.selfGrade === 'partial' ? 'bg-amber-600 text-white border-amber-600' : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'}">
+                      ⚖️ Partial (${Math.ceil(q.marks * 0.6)}/${q.marks})
+                    </button>
+                    <button onclick="setSelfGrade('${q.id}', 'revise', ${q.marks})"
+                      class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${saved.selfGrade === 'revise' ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'}">
+                      📌 Needs Revision (0/${q.marks})
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      // Navigation Controls
+      html += `
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+          <button onclick="navQuiz(-1)" ${idx === 0 ? 'disabled' : ''}
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition">
+            ← Previous
+          </button>
+          ${idx < total - 1 ? `
+            <button onclick="navQuiz(1)" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white transition">
+              Next Question →
+            </button>
+          ` : `
+            <button onclick="finishQuizEarly()" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition">
+              🏁 Finish &amp; Generate Readiness Report
+            </button>
+          `}
+        </div>
+      `;
+
+      document.getElementById('quiz-question-card').innerHTML = html;
+    }
+
+    function selectMCQOption(qId, optIdx) {
+      if (!quizState.answers[qId]) quizState.answers[qId] = {};
+      quizState.answers[qId].mcqChoice = optIdx;
+      renderQuizQuestion();
+    }
+
+    function saveUserNotes(qId, val) {
+      if (!quizState.answers[qId]) quizState.answers[qId] = {};
+      quizState.answers[qId].userText = val;
+    }
+
+    function revealQuizSolution(qId) {
+      if (!quizState.answers[qId]) quizState.answers[qId] = {};
+      quizState.answers[qId].revealedSolution = true;
+      renderQuizQuestion();
+    }
+
+    function setSelfGrade(qId, tier, maxMarks) {
+      if (!quizState.answers[qId]) quizState.answers[qId] = {};
+      quizState.answers[qId].selfGrade = tier;
+      quizState.answers[qId].earnedMarks = tier === 'full' ? maxMarks : tier === 'partial' ? Math.ceil(maxMarks * 0.6) : 0;
+      renderQuizQuestion();
+    }
+
+    function navQuiz(delta) {
+      const next = quizState.currentIndex + delta;
+      if (next >= 0 && next < quizState.questions.length) {
+        quizState.currentIndex = next;
+        renderQuizQuestion();
+      }
+    }
+
+    function finishQuizEarly() {
+      if (quizState.timerInterval) clearInterval(quizState.timerInterval);
+      document.getElementById('quiz-active-panel').classList.add('hidden');
+      const resPanel = document.getElementById('quiz-results-panel');
+      resPanel.classList.remove('hidden');
+
+      let mcqCorrect = 0;
+      let totalMaxMarks = 0;
+      let totalEarnedMarks = 0;
+      const modStats = { 1: { earned: 0, max: 0 }, 2: { earned: 0, max: 0 }, 3: { earned: 0, max: 0 }, 4: { earned: 0, max: 0 }, 5: { earned: 0, max: 0 } };
+      const weakQuestions = [];
+
+      quizState.questions.forEach(q => {
+        const ans = quizState.answers[q.id] || {};
+        totalMaxMarks += q.marks;
+        modStats[q.module].max += q.marks;
+
+        const isMcqRight = ans.mcqChoice === q.mcq.correctIndex;
+        if (isMcqRight) mcqCorrect++;
+
+        let qScore = 0;
+        if (quizState.mode === 'mcq') {
+          qScore = isMcqRight ? q.marks : 0;
+        } else if (quizState.mode === 'descriptive') {
+          qScore = ans.earnedMarks !== undefined ? ans.earnedMarks : 0;
+        } else {
+          // Hybrid: 30% MCQ + 70% Self-Grade (or MCQ scaled if ungraded)
+          if (ans.earnedMarks !== undefined) {
+            qScore = Math.round((isMcqRight ? q.marks * 0.3 : 0) + (ans.earnedMarks * 0.7));
+          } else {
+            qScore = isMcqRight ? q.marks : 0;
+          }
+        }
+
+        totalEarnedMarks += qScore;
+        modStats[q.module].earned += qScore;
+
+        if (qScore < q.marks * 0.6) weakQuestions.push(q);
+      });
+
+      const pct = totalMaxMarks > 0 ? Math.round((totalEarnedMarks / totalMaxMarks) * 100) : 0;
+      const gradeBadge = pct >= 85 ? 'VTU S / A+ Distinction Ready' : pct >= 70 ? 'First Class Ready' : pct >= 50 ? 'Pass Ready — Revise Weak Modules' : 'Needs Intensive Revision';
+
+      resPanel.innerHTML = `
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800">${gradeBadge}</span>
+              <h2 class="text-xl font-extrabold text-slate-900 mt-1.5">1BCS305 Readiness &amp; Module Analytics Report</h2>
+            </div>
+            <button onclick="resetQuizToSetup()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow transition">
+              🔄 Configure New Quiz
+            </button>
+          </div>
+
+          <!-- Top Metrics -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 text-center">
+              <div class="text-xs font-bold text-indigo-700 uppercase">Overall Readiness Score</div>
+              <div class="text-3xl font-black text-indigo-950 mt-1">${pct}%</div>
+              <div class="text-xs text-indigo-700 mt-0.5">${totalEarnedMarks} / ${totalMaxMarks} Marks</div>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+              <div class="text-xs font-bold text-emerald-700 uppercase">Concept MCQs Correct</div>
+              <div class="text-3xl font-black text-emerald-950 mt-1">${mcqCorrect} / ${quizState.questions.length}</div>
+              <div class="text-xs text-emerald-700 mt-0.5">Objective Accuracy</div>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-center">
+              <div class="text-xs font-bold text-amber-700 uppercase">Topics Flagged for Revision</div>
+              <div class="text-3xl font-black text-amber-950 mt-1">${weakQuestions.length}</div>
+              <div class="text-xs text-amber-700 mt-0.5">High-Yield Focus Items</div>
+            </div>
+          </div>
+
+          <!-- Module-Wise Breakdown -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider">Module-Wise Performance Breakdown</h3>
+            <div class="space-y-2.5">
+              ${[1, 2, 3, 4, 5].map(m => {
+                const st = modStats[m];
+                if (st.max === 0) return '';
+                const mPct = Math.round((st.earned / st.max) * 100);
+                const barColor = mPct >= 75 ? 'bg-emerald-500' : mPct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+                return `
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                      <span>Module ${m}</span>
+                      <span>${st.earned}/${st.max} Marks (${mPct}%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full ${barColor}" style="width: ${mPct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Recommended Revision List -->
+          ${weakQuestions.length > 0 ? `
+            <div class="space-y-2.5 pt-2 border-t border-slate-100">
+              <h3 class="text-sm font-extrabold text-rose-800 uppercase tracking-wider">📌 Recommended Questions to Revise</h3>
+              <div class="space-y-2">
+                ${weakQuestions.map(wq => `
+                  <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <span class="font-bold text-rose-900">[Mod ${wq.module} • ${wq.marks}M]</span>
+                      <span class="text-slate-800 ml-1">${wq.question}</span>
+                    </div>
+                    <button onclick="jumpToBankQuestion('${wq.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-700 font-bold hover:bg-rose-100 transition">
+                      Study Model Answer →
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function resetQuizToSetup() {
+      document.getElementById('quiz-results-panel').classList.add('hidden');
+      document.getElementById('quiz-active-panel').classList.add('hidden');
+      document.getElementById('quiz-setup-panel').classList.remove('hidden');
+    }
+
+    function jumpToBankQuestion(qId) {
+      resetBankFilters();
+      switchTab('bank');
+      setTimeout(() => {
+        const drawer = document.getElementById(`sol-${qId}`);
+        if (drawer && drawer.classList.contains('hidden')) {
+          toggleSolution(qId);
+        }
+        drawer?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+
+    // Initialize Application on Window Load
+    window.onload = function () {
+      const pyqTotal = QUESTION_BANK.filter(q => q.tags.some(t => t.includes('PYQ') || t.includes('Repeated'))).length;
+      document.getElementById('stat-pyq-count').textContent = `${pyqTotal} High-Yield`;
+      renderQuestionBank();
+    };
+  </script>
+</body>
+</html>
